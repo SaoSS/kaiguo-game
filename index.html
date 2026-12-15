@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffcf17" />
+    <title>开锅！食材大暴走 · 游戏官网</title>
+    <meta
+      name="description"
+      content="在《开锅！食材大暴走》这款 3D 肉鸽割草游戏里，生菜会抛蛋，培根会当弹弓。看懂怪物联动，反手把追兵做成菜！还有道具流、载具流、猫群流和暗黑料理流等你来试。"
+    />
+    <meta property="og:title" content="开锅！食材大暴走" />
+    <meta property="og:description" content="一边割草，一边把怪做成菜！来挑你的流派。" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://saoss.github.io/kaiguo-game/" />
+    <meta property="og:url" content="https://saoss.github.io/kaiguo-game/" />
+    <meta property="og:image" content="https://saoss.github.io/kaiguo-game/assets/poster.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="开锅！食材大暴走 · 一边割草，一边把怪做成菜！" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/art/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/art/kitchen.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <defs>
+        <clipPath id="zap" clipPathUnits="objectBoundingBox">
+          <path
+            transform="scale(0.0006944444 0.0086956522)"
+            d="M-2 20 62 48 54 37 142 70 101 22 235 78 219 56 298 86 341 69 325 82 412 55 396 67 473 59 451 68 554 53 518 68 613 52 601 60 666 52 643 61 756 57 732 64 816 60 807 68 909 57 875 72 996 49 981 63 1051 39 1042 53 1125 15 1096 50 1186 23 1165 46 1223 40 1214 52 1296 50 1266 59 1362 42 1336 60 1442 35V117H-2Z"
+          />
+          <path
+            transform="scale(0.0006944444 0.0086956522)"
+            d="M7 6l66 18-10 7ZM121 9l62 29-38-9ZM301 57l104-30-57 23ZM708 35l111-7-31 7ZM893 35l85-18-41 16ZM1072 19l33-17-9 11ZM1195 10l30-3-36 16ZM1337 33l48-20-26 17Z"
+          />
+        </clipPath>
+        <clipPath id="drip" clipPathUnits="objectBoundingBox">
+          <path
+            transform="scale(0.0006944444 0.0092592593)"
+            d="M-1-2H1442V44Q1411 58 1384 39C1358 21 1340 57 1308 38C1290 28 1267 32 1265 50C1264 98 1223 89 1229 60C1233 36 1208 32 1194 45Q1168 62 1140 39Q1114 21 1087 39Q1046 64 1008 39C991 26 965 26 962 53C961 84 921 83 919 59C917 33 890 29 883 46C871 67 849 57 845 45C840 27 810 22 793 34C754 65 690 55 666 40C627 18 591 59 549 41C523 28 493 28 491 53C487 114 440 111 445 62C447 37 426 37 417 51C405 69 382 65 377 46C374 30 345 29 321 40Q274 60 232 37Q203 25 179 45C161 65 139 54 133 44C125 31 97 30 93 54C85 99 45 93 48 58Q50 33-1 38Z"
+          />
+          <ellipse transform="scale(0.0006944444 0.0092592593)" cx="115" cy="69" rx="7" ry="8" />
+          <circle transform="scale(0.0006944444 0.0092592593)" cx="387" cy="79" r="5" />
+          <ellipse transform="scale(0.0006944444 0.0092592593)" cx="947" cy="93" rx="7" ry="8" />
+          <circle transform="scale(0.0006944444 0.0092592593)" cx="1215" cy="85" r="5" />
+          <ellipse transform="scale(0.0006944444 0.0092592593)" cx="1406" cy="66" rx="10" ry="6" />
+        </clipPath>
+        <clipPath id="flour" clipPathUnits="objectBoundingBox">
+          <path
+            transform="scale(0.0006944444 0.0090909091)"
+            d="M-2 38Q24 17 61 34Q80 17 100 38Q110 33 120 39Q164 16 191 49Q214 42 227 54Q262 34 294 67Q305 52 327 59Q361 43 399 72Q432 47 469 65Q514 53 550 81Q563 68 577 73Q615 57 646 84Q674 57 716 68Q740 52 763 71Q792 60 816 68Q835 45 866 62Q907 34 944 62Q984 46 1018 64Q1060 34 1090 53Q1112 32 1145 47Q1158 27 1185 33Q1211 7 1253 35Q1274 25 1295 33Q1326 0 1366 24Q1386 13 1401 34Q1422 17 1442 25V112H-2Z"
+          />
+          <ellipse transform="scale(0.0006944444 0.0090909091)" cx="83" cy="8" rx="9" ry="6" />
+          <ellipse transform="scale(0.0006944444 0.0090909091)" cx="213" cy="23" rx="12" ry="8" />
+          <circle transform="scale(0.0006944444 0.0090909091)" cx="235" cy="32" r="4" />
+          <ellipse transform="scale(0.0006944444 0.0090909091)" cx="542" cy="52" rx="7" ry="5" />
+          <ellipse transform="scale(0.0006944444 0.0090909091)" cx="751" cy="40" rx="12" ry="7" />
+          <circle transform="scale(0.0006944444 0.0090909091)" cx="781" cy="49" r="4" />
+          <ellipse transform="scale(0.0006944444 0.0090909091)" cx="1070" cy="21" rx="8" ry="5" />
+          <ellipse transform="scale(0.0006944444 0.0090909091)" cx="1278" cy="5" rx="7" ry="4" />
+        </clipPath>
+        <clipPath id="rip" clipPathUnits="objectBoundingBox">
+          <path
+            transform="scale(0.0006944444 0.0090909091)"
+            d="M-1 54 41 42 35 49 59 44 126 50 99 36 160 52 178 48 198 58 241 53 227 60 269 57 245 72 310 58 342 61 325 68 435 36 420 49 537 7 500 37 596 17 580 28 673 30 665 38 712 30 767 41 755 34 806 46 816 40 872 56 861 44 949 65 937 54 998 66 957 35 1091 79 1076 67 1140 82 1159 77 1177 83 1246 58 1224 76 1296 64 1290 70 1362 44 1335 58 1442 28V112H-1Z"
+          />
+          <path
+            transform="scale(0.0006944444 0.0090909091)"
+            d="m12 28 42-6-20 8Zm334 20 80-27-31 18Zm170-29 21-17-9 12Zm255 2 46 3-7 7Zm144 15 46 13-35-15Zm105 4 77 22-18-10Zm296 0 83-26-31 16Z"
+          />
+        </clipPath>
+      </defs>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6 4.15a1.6 1.6 0 0 1 2.46-1.36l12.2 7.84a1.62 1.62 0 0 1 0 2.74l-12.2 7.84A1.6 1.6 0 0 1 6 19.85Z"
+        />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <circle cx="18.5" cy="5" r="3" />
+        <circle cx="18.5" cy="19" r="3" />
+        <circle cx="5" cy="12" r="3" />
+        <path d="m8 10.5 7.6-4m-7.6 7 7.6 4" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16M13 5l7 7-7 7" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" /></symbol>
+      <symbol id="i-pad" viewBox="0 0 32 26">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M6 4q4-2 7 0h6q4-2 7 0c3 2 6 13 5 16q-2 5-6 2l-4-4H11l-4 4q-4 3-6-2C0 17 3 6 6 4Zm2.5 3v3h-3v2.6h3v3h2.7v-3h3V10h-3V7ZM24 7.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8Zm-4.3 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8Z"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#builds">跳到流派介绍</a>
+    <header class="topbar">
+      <div class="nav-wrap">
+        <a href="#home" class="brand" aria-label="开锅！食材大暴走 首页"
+          ><img width="68" height="58" src="assets/art/mark.svg" alt="" /><span
+            >开锅<span class="bang">！</span>食材大暴走</span
+          ></a
+        >
+        <nav id="nav" aria-label="主导航">
+          <a href="#home" aria-current="location">首页</a>
+          <a href="#builds">流派图鉴</a>
+          <a href="#combos">怪物联动</a>
+          <a href="#kitchen">借怪做菜</a>
+          <a href="#footage">实机集锦</a>
+          <a href="#preview" class="upcoming">新关预告</a>
+        </nav>
+        <div class="tools">
+          <button
+            class="circle audio-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="播放游戏音乐"
+            title="播放游戏音乐"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M3 9v6h4.2l5.5 4.5v-15L7.2 9Z" />
+              <path class="quiet" d="m16.5 9.5 5 5m0-5-5 5" />
+              <path class="loud" d="M16.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+            </svg>
+          </button>
+          <button class="pill yellow share" type="button" aria-label="分享游戏">
+            <svg class="icon"><use href="#i-share" /></svg><span>分享游戏</span>
+          </button>
+          <button class="circle menu" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav">
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="home" aria-labelledby="title">
+        <div class="hero-frame">
+          <img
+            class="splash"
+            width="1922"
+            height="818"
+            fetchpriority="high"
+            src="assets/art/kitchen.webp"
+            alt="戴着小黄鸭头盔的翘胡大叔挥铲出击，肥橘猫紧随其后，生菜、番茄和鸡蛋四散奔逃"
+          />
+          <div class="dots" aria-hidden="true"></div>
+          <div class="hero-caption">
+            <h1 id="title">
+              <img
+                width="1705"
+                height="923"
+                fetchpriority="high"
+                src="assets/art/title.webp"
+                alt="开锅！食材大暴走"
+              />
+            </h1>
+            <p class="slogan">
+              <span>一边割草，<strong>一边把怪做成菜！</strong></span>
+            </p>
+            <div class="hero-actions">
+              <button type="button" data-movie="frenzy" class="big-button red">
+                <span class="play-disc"
+                  ><svg class="icon"><use href="#i-play" /></svg></span
+                >观看集锦
+              </button>
+              <a href="#builds" class="big-button white"
+                ><svg class="icon controller"><use href="#i-pad" /></svg>探索流派</a
+              >
+            </div>
+          </div>
+          <span class="glint glint-a"></span><span class="glint glint-b"></span>
+        </div>
+        <div class="edge" aria-hidden="true"></div>
+      </section>
+
+      <section id="builds" class="builds paper" aria-labelledby="builds-title">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="builds-title">四大<em>流派</em></h2>
+          </div>
+          <p class="intro">玩肉鸽割草，除了升级武器，还能靠什么清场？</p>
+          <div class="crew">
+            <article class="build item">
+              <div class="portrait">
+                <img
+                  class="person"
+                  src="assets/art/hero_uncle.webp"
+                  alt="暴走翘胡大叔"
+                  width="512"
+                  height="512"
+                /><span class="gear" aria-hidden="true"></span>
+              </div>
+              <div class="build-text">
+                <h3>道具流</h3>
+                <p>滑轮鞋撒辣雾，油烟机吸食材。冲刺一次，两件道具一起干活。</p>
+                <button class="more" type="button" data-build="0" aria-label="查看道具流搭配">
+                  查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+            </article>
+            <article class="build motor">
+              <div class="portrait">
+                <img
+                  class="person"
+                  src="assets/art/hero_nose.webp"
+                  alt="疯狂外卖小哥"
+                  width="512"
+                  height="512"
+                /><span class="gear" aria-hidden="true"></span>
+              </div>
+              <div class="build-text">
+                <h3>载具流</h3>
+                <p>从滑板车起步，靠氮气尾喷清怪。一路改装，开跑车还是小坦克？</p>
+                <button class="more" type="button" data-build="1" aria-label="查看载具流搭配">
+                  查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+            </article>
+            <article class="build cats">
+              <div class="portrait">
+                <img class="person" src="assets/art/hero_cat.webp" alt="暴躁肥橘猫" width="512" height="512" /><span
+                  class="gear"
+                  aria-hidden="true"
+                ></span>
+              </div>
+              <div class="build-text">
+                <h3>猫群流</h3>
+                <p>按住空格召回猫群，松手扔出罐头。罐头落在哪，猫就扑到哪！</p>
+                <button class="more" type="button" data-build="2" aria-label="查看猫群流搭配">
+                  查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+            </article>
+            <article class="build dark">
+              <div class="portrait">
+                <img
+                  class="person"
+                  src="assets/art/hero_dumpling.webp"
+                  alt="魔性包子脸"
+                  width="512"
+                  height="512"
+                /><span class="gear" aria-hidden="true"></span>
+              </div>
+              <div class="build-text">
+                <h3>暗黑料理流</h3>
+                <p>把残血怪吸进锅，攒满滚出大肉丸。再扔个培根堡，把整群怪吸进黑洞。</p>
+                <button class="more" type="button" data-build="3" aria-label="查看暗黑料理流搭配">
+                  查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="combos" class="combos" aria-labelledby="combos-title">
+        <div class="cameo" aria-hidden="true">
+          <img loading="lazy" width="512" height="512" src="assets/art/lettuce_mob.webp" alt="" />
+        </div>
+        <div class="container">
+          <div class="section-title">
+            <h2 id="combos-title">怪物<em>联动</em></h2>
+          </div>
+          <p class="intro">你在凑流派，怪也在找搭档。同一条培根，遇到鸡蛋和遇到生菜，出的是两套招！</p>
+          <div class="matchup">
+            <div class="combo-select" role="group" aria-label="选择一对食材怪，查看它们的组合技">
+              <button type="button" data-combo="toss" aria-pressed="true">
+                <span class="pair"
+                  ><img loading="lazy" src="assets/art/lettuce_mob.webp" alt="生菜" />＋<img
+                    loading="lazy"
+                    src="assets/art/egg_mob.webp"
+                    alt="鸡蛋"
+                /></span>
+                <span>生菜抛蛋</span><svg class="icon"><use href="#i-arrow" /></svg>
+              </button>
+              <button type="button" data-combo="bowl" aria-pressed="false">
+                <span class="pair"
+                  ><img loading="lazy" src="assets/art/bacon_mob.webp" alt="培根" />＋<img
+                    loading="lazy"
+                    src="assets/art/egg_mob.webp"
+                    alt="鸡蛋"
+                /></span>
+                <span>蛋盾保龄球</span><svg class="icon"><use href="#i-arrow" /></svg>
+              </button>
+              <button type="button" data-combo="sling" aria-pressed="false">
+                <span class="pair"
+                  ><img loading="lazy" src="assets/art/bacon_mob.webp" alt="培根" />＋<img
+                    loading="lazy"
+                    src="assets/art/lettuce_mob.webp"
+                    alt="生菜"
+                /></span>
+                <span>培根弹弓</span><svg class="icon"><use href="#i-arrow" /></svg>
+              </button>
+            </div>
+            <div class="combo-screen">
+              <video
+                id="combo-player"
+                muted
+                loop
+                playsinline
+                controls
+                preload="none"
+                poster="assets/video/toss.jpg"
+                aria-label="生菜抛蛋实机片段"
+                aria-describedby="combo-note"
+              ></video>
+            </div>
+            <div id="combo-note" aria-live="polite">
+              <p><b>出招</b><span>生菜举起鸡蛋，瞄着你站的位置抛过去。</span></p>
+              <p><b>拆招</b><span>趁生菜举蛋时打断它。蛋已经飞出去？等红圈锁定，再闪开。</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kitchen" class="kitchen" aria-labelledby="kitchen-title">
+        <div class="cameo" aria-hidden="true">
+          <img loading="lazy" width="512" height="512" src="assets/art/egg_mob.webp" alt="" />
+        </div>
+        <div class="container kitchen-grid">
+          <div class="kitchen-copy">
+            <div class="section-title left">
+              <h2 id="kitchen-title">借怪<em>做菜</em></h2>
+            </div>
+            <h3>吐司想夹你？让它夹个早餐。</h3>
+            <p>开局从四道菜里选三道，打怪攒食材，边跑边开锅。碰到吐司双胞胎，还有个快招。</p>
+            <p>
+              带上滑蛋三明治的菜谱，餐盒留个空位。把生菜和鸡蛋引进黄油印，听到“叮”的一声就闪出去。两片吐司一合，追兵就变成了你的三明治！
+            </p>
+            <button type="button" class="pill white" data-movie="sandwich">
+              <svg class="icon"><use href="#i-play" /></svg>看借怪做菜实机
+            </button>
+          </div>
+          <div class="order">
+            <div class="ticket">
+              <h3>今天吃什么？</h3>
+              <div class="recipe-select" role="group" aria-label="选择菜谱，对比不同角色的料理效果">
+                <button type="button" aria-pressed="true" data-dish="0">三明治</button>
+                <button type="button" aria-pressed="false" data-dish="1">培根堡</button>
+                <button type="button" aria-pressed="false" data-dish="2">煎蛋</button>
+                <button type="button" aria-pressed="false" data-dish="3">生菜卷</button>
+              </div>
+              <div class="cooked" aria-live="polite" aria-atomic="true">
+                <div class="ingredients"></div>
+                <h4></h4>
+                <div class="servings"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="footage" class="footage paper" aria-labelledby="footage-title">
+        <div class="cameo" aria-hidden="true">
+          <img loading="lazy" width="512" height="512" src="assets/art/bacon_mob.webp" alt="" />
+        </div>
+        <div class="container">
+          <div class="section-title">
+            <h2 id="footage-title">大成<em>集锦</em></h2>
+          </div>
+          <p class="intro">整屏的怪，够不够四位大厨炒一盘？</p>
+          <div class="highlights">
+            <div class="reel">
+              <video
+                id="teaser"
+                width="768"
+                height="432"
+                muted
+                playsinline
+                loop
+                preload="none"
+                poster="assets/video/frenzy.jpg"
+                aria-hidden="true"
+              ></video>
+              <button class="reel-play" type="button" data-movie="frenzy">
+                <span class="play-disc"
+                  ><svg class="icon"><use href="#i-play" /></svg
+                ></span>
+                <span>四大厨轮番清场</span><small>00:26</small>
+              </button>
+              <button type="button" class="circle teaser-toggle" aria-label="暂停集锦预览" hidden>
+                <svg class="icon"><use href="#i-pause" /></svg>
+              </button>
+            </div>
+            <div class="solos" role="group" aria-label="单人高光">
+              <button type="button" class="solo item" data-movie="uncle">
+                <img loading="lazy" src="assets/art/hero_uncle.webp" alt="" width="512" height="512" />
+                <span>翘胡大叔<small>旋风刀卷进火海</small></span>
+                <span class="play-disc"
+                  ><svg class="icon"><use href="#i-play" /></svg
+                ></span>
+              </button>
+              <button type="button" class="solo motor" data-movie="rider">
+                <img loading="lazy" src="assets/art/hero_nose.webp" alt="" width="512" height="512" />
+                <span>外卖小哥<small>跑车漂移，坦克开道</small></span>
+                <span class="play-disc"
+                  ><svg class="icon"><use href="#i-play" /></svg
+                ></span>
+              </button>
+              <button type="button" class="solo cats" data-movie="cat">
+                <img loading="lazy" src="assets/art/hero_cat.webp" alt="" width="512" height="512" />
+                <span>肥橘猫<small>猫王一屁股坐扁全场</small></span>
+                <span class="play-disc"
+                  ><svg class="icon"><use href="#i-play" /></svg
+                ></span>
+              </button>
+              <button type="button" class="solo dark" data-movie="dark">
+                <img loading="lazy" src="assets/art/hero_dumpling.webp" alt="" width="512" height="512" />
+                <span>包子脸<small>黑洞聚怪，整盒齐爆</small></span>
+                <span class="play-disc"
+                  ><svg class="icon"><use href="#i-play" /></svg
+                ></span>
+              </button>
+            </div>
+          </div>
+          <p class="reel-note">实机演示采用后期进化配装，怪群为录制专门布置。</p>
+          <h3 class="bonus">实机加餐</h3>
+          <div class="movies">
+            <button class="movie" type="button" data-movie="gameplay">
+              <img loading="lazy" width="1440" height="810" src="assets/video/gameplay.jpg" alt="" /><span
+                class="play-disc"
+                ><svg class="icon"><use href="#i-play" /></svg></span
+              ><span class="movie-label">骑手迎战霸王大公鸡<small>00:17</small></span>
+            </button>
+            <button class="movie" type="button" data-movie="cats">
+              <img loading="lazy" width="1440" height="810" src="assets/video/cats.jpg" alt="" /><span
+                class="play-disc"
+                ><svg class="icon"><use href="#i-play" /></svg></span
+              ><span class="movie-label">猫王重砸与猫群冲锋<small>00:11</small></span>
+            </button>
+            <button class="movie" type="button" data-movie="combos">
+              <img loading="lazy" width="1280" height="720" src="assets/video/combos.jpg" alt="" /><span
+                class="play-disc"
+                ><svg class="icon"><use href="#i-play" /></svg></span
+              ><span class="movie-label">培根横扫与食材组合技<small>00:16</small></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="preview" class="preview" aria-labelledby="preview-title">
+        <div class="container preview-grid">
+          <div class="coming-art">
+            <img
+              loading="lazy"
+              width="1536"
+              height="1024"
+              src="assets/art/next.webp"
+              alt="第二关概念插画，南瓜和辣椒挥着拳头冲过来"
+            />
+          </div>
+          <div class="preview-copy">
+            <span class="eyebrow">第二关预告</span>
+            <h2 id="preview-title">南瓜、辣椒也来了！</h2>
+            <p>生菜、鸡蛋和培根只是开胃菜。第二关，南瓜、辣椒等新食材将加入追击。</p>
+            <p>接下来的目标是全食材登场。<strong>每种新怪都会有搭档，能和其他怪打出组合技！</strong></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container foot-inner">
+        <a class="brand" href="#home"
+          ><img width="56" height="48" src="assets/art/mark.svg" alt="" /><span>开锅！食材大暴走</span></a
+        >
+        <p>游戏开发中，实机画面及内容以最终版本为准。</p>
+        <a href="#home" class="back"
+          >回到顶部<svg class="icon"><use href="#i-arrow" /></svg
+        ></a>
+      </div>
+    </footer>
+
+    <dialog id="movie-dialog" aria-labelledby="movie-title">
+      <div class="movie-top">
+        <h2 id="movie-title"></h2>
+        <button class="circle close" type="button" aria-label="关闭视频">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <video id="player" controls playsinline preload="none" aria-describedby="movie-desc"></video>
+      <div class="reel-picker" role="group" aria-label="切换大成集锦" hidden>
+        <button type="button" data-movie="frenzy">
+          <svg class="icon"><use href="#i-play" /></svg>合集
+        </button>
+        <button type="button" data-movie="uncle">
+          <img src="assets/art/hero_uncle.webp" width="512" height="512" alt="" />大叔
+        </button>
+        <button type="button" data-movie="rider">
+          <img src="assets/art/hero_nose.webp" width="512" height="512" alt="" />骑手
+        </button>
+        <button type="button" data-movie="cat">
+          <img src="assets/art/hero_cat.webp" width="512" height="512" alt="" />橘猫
+        </button>
+        <button type="button" data-movie="dark">
+          <img src="assets/art/hero_dumpling.webp" width="512" height="512" alt="" />包子脸
+        </button>
+      </div>
+      <p id="movie-desc"></p>
+    </dialog>
+    <dialog id="build-dialog" aria-labelledby="build-title">
+      <button class="circle close" type="button" aria-label="关闭流派介绍">
+        <svg class="icon"><use href="#i-close" /></svg>
+      </button>
+      <div class="build-banner">
+        <img alt="" />
+        <div>
+          <h2 id="build-title"></h2>
+          <p id="build-character"></p>
+        </div>
+      </div>
+      <div class="tactics" aria-live="polite"></div>
+      <button id="watch-build" type="button" class="pill yellow" data-movie="uncle">
+        <svg class="icon"><use href="#i-play" /></svg><span>看大叔清场</span>
+      </button>
+      <div class="pager">
+        <button type="button" class="pill white" data-step="-1">
+          <svg class="icon"><use href="#i-arrow" /></svg>上一流派</button
+        ><span></span
+        ><button type="button" class="pill yellow" data-step="1">
+          下一流派<svg class="icon"><use href="#i-arrow" /></svg>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <div class="movie-top">
+        <h2 id="share-title">分享游戏</h2>
+        <button class="circle close" type="button" aria-label="关闭分享">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <img
+        class="poster"
+        loading="lazy"
+        src="assets/poster.jpg"
+        width="1200"
+        height="630"
+        alt="开锅！食材大暴走 游戏海报"
+      />
+      <div class="share-options">
+        <a class="pill yellow" href="assets/poster.jpg" download="开锅！食材大暴走-游戏海报.jpg"
+          ><svg class="icon"><use href="#i-save" /></svg>保存海报</a
+        >
+        <button class="pill white" id="copy" type="button">
+          <svg class="icon"><use href="#i-share" /></svg><span>复制链接</span>
+        </button>
+      </div>
+      <p class="share-hint" role="status"></p>
+    </dialog>
+    <div class="toast" role="status" hidden></div>
+    <audio id="music" src="assets/wok-hop.m4a" loop preload="none"></audio>
+  </body>
+</html>
