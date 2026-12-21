@@ -7,10 +7,10 @@
     <title>开锅！食材大暴走 · 游戏官网</title>
     <meta
       name="description"
-      content="《开锅！食材大暴走》是一款 3D 肉鸽割草游戏。进化厨具、改装座驾、召回猫群合体，或用暗黑料理炸翻全场。把生菜和鸡蛋引进吐司的夹击圈，还能白捡一份三明治！"
+      content="《开锅！食材大暴走》是一款 3D 肉鸽割草游戏。逛汉堡街，闯巴蜀夜市！看第二关 18 种食材合招、九张升级卡和蛙三爷的川戏变脸实机演示。"
     />
     <meta property="og:title" content="开锅！食材大暴走" />
-    <meta property="og:description" content="用锅铲打保龄球，开坦克送外卖，扔罐头指挥猫群，还是拿暗黑料理炸首领？四位大厨，四种清场绝活！" />
+    <meta property="og:description" content="四位大厨，两条美食街！看巴蜀夜市实机演示，抢双刀客的回锅斩，引蛙三爷的舌头撞锣！" />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://saoss.github.io/kaiguo-game/" />
     <meta property="og:url" content="https://saoss.github.io/kaiguo-game/" />
@@ -21,8 +21,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/art/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/art/kitchen.webp" as="image" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="main.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=bashu1" />
+    <link rel="stylesheet" href="bashu.css?v=1" />
+    <script src="main.js?v=bashu1" defer></script>
+    <script src="bashu.js?v=1" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -114,9 +116,9 @@
           <a href="#builds">流派图鉴</a>
           <a href="#combos">怪物联动</a>
           <a href="#kitchen">借怪做菜</a>
-          <a href="#boss" class="upcoming">首领攻略</a>
+          <a href="#boss">首领攻略</a>
           <a href="#footage">实机集锦</a>
-          <a href="#preview">新关预告</a>
+          <a href="#bashu" class="upcoming">巴蜀夜市</a>
         </nav>
         <div class="tools">
           <button
@@ -172,9 +174,9 @@
                   ><svg class="icon"><use href="#i-play" /></svg></span
                 >观看集锦
               </button>
-              <a href="#builds" class="big-button white"
-                ><svg class="icon controller"><use href="#i-pad" /></svg>探索流派</a
-              >
+              <a href="#bashu" class="big-button white night-link" aria-label="第二关巴蜀夜市，查看实机演示和图鉴">
+                <img src="assets/bashu/art/mask-red.webp" alt="" width="160" height="160" />巴蜀夜市<span>第二关</span>
+              </a>
             </div>
           </div>
           <span class="glint glint-a"></span><span class="glint glint-b"></span>
@@ -271,6 +273,15 @@
               </li>
             </ol>
           </div>
+          <div class="stage-route night-route">
+            <h3 id="night-route-title"><small>第二关</small><a href="#bashu">巴蜀夜市·微微辣</a></h3>
+            <ol aria-labelledby="night-route-title">
+              <li><b>开局</b><a href="#bashu-menu">菜谱六选三</a></li>
+              <li><b>6 级起</b><a href="#bashu-pairs">拆解 18 种合招</a></li>
+              <li><b>9、11 级</b><a href="#bashu-elites">迎战两大精英</a></li>
+              <li><b>15 级</b><a href="#bashu-frog">挑战蛙三爷<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></li>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -282,7 +293,7 @@
           <div class="section-title">
             <h2 id="combos-title">怪物<em>联动</em></h2>
           </div>
-          <p class="intro">同一颗鸡蛋，生菜拿来抛，培根骑着跑。<span>看 16 招实机演示，学会借怪打怪！</span></p>
+          <p class="intro">同一颗鸡蛋，生菜拿来抛，培根骑着跑。<span>看第一关 16 招实机演示，学会借怪打怪！</span> <a class="night-cross" href="#bashu-pairs">第二关 18 种合招<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
           <div class="combo-groups" role="group" aria-label="选择联动类型"></div>
           <div class="matchup">
             <div class="combo-select" role="group" aria-label="选择招式"></div>
@@ -330,13 +341,14 @@
               <h2 id="kitchen-title">借怪<em>做菜</em></h2>
             </div>
             <h3>吐司想夹你？让它夹个早餐。</h3>
-            <p>开局四道菜选三道。捡齐食材，按 E 快速做菜，或按 1、2、3 指定菜谱。出锅后按 Q 选菜，按 F 使用。</p>
+            <p>第一关开局，四道菜选三道。捡齐食材，按 E 快速做菜，或按 1、2、3 指定菜谱。出锅后按 Q 选菜，按 F 使用。</p>
             <p>
               带上滑蛋三明治的菜谱，餐盒留一格。把生菜和鸡蛋引进黄油印，听到“叮”就从短边闪出去。两片吐司一合，三明治直接进餐盒！借怪做菜后要等 25 秒才能再来一次。
             </p>
             <button type="button" class="pill white" data-movie="sandwich">
               <svg class="icon"><use href="#i-play" /></svg>看借怪做菜实机
             </button>
+            <a class="night-cross" href="#bashu-menu">配第二关菜单<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
           </div>
           <div class="order">
             <div class="ticket">
@@ -373,6 +385,7 @@
                 <li><b>旋转暴扣</b><span>它跳到空中时不吃伤害。先躲开落点，半血后记得再变向一次，避开第二扣。</span></li>
               </ol>
               <p class="opening">投进自家篮筐或最后一扣落地后，它会僵住 <strong>2.2 秒</strong>。抓紧反击，伤害<strong>提高 50%</strong>！</p>
+              <a class="night-cross" href="#bashu-frog">第二关首领 · 蛙三爷<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
             </div>
           </div>
           <div id="glutton" class="glutton">
@@ -465,7 +478,11 @@
               </button>
             </div>
           </div>
-          <p class="reel-note">本节集锦录自早期版本，使用进化配装，怪群为录制专门布置。</p>
+          <p class="reel-note">四大厨集锦录自早期版本，使用进化配装和为录制布置的怪群。</p>
+          <button class="night-bonus" type="button" data-movie="bashu">
+            <img loading="lazy" width="160" height="160" src="assets/bashu/art/mask-gold.webp" alt="" />
+            <span>第二关 · 巴蜀夜市</span><span>30 秒实机</span><svg class="icon"><use href="#i-play" /></svg>
+          </button>
           <h3 class="bonus">实机加餐</h3>
           <div class="movies">
             <button class="movie" type="button" data-movie="gameplay">
@@ -490,22 +507,103 @@
         </div>
       </section>
 
-      <section id="preview" class="preview" aria-labelledby="preview-title">
-        <div class="container preview-grid">
-          <div class="coming-art">
-            <img
-              loading="lazy"
-              width="1536"
-              height="1024"
-              src="assets/art/next.webp"
-              alt="第二关概念插画，南瓜和辣椒挥着拳头冲过来"
-            />
+      <section id="bashu" class="night" aria-labelledby="night-title">
+        <span class="night-anchor" id="preview"></span>
+        <div class="night-marquee">
+          <div class="container night-stage">
+            <div class="night-bill">
+              <div class="night-heading">
+                <span class="eyebrow">第二关 · 高难度</span>
+                <h2 id="night-title">巴蜀<em>夜市</em></h2>
+                <p>掌柜说，只有“微微辣”。</p>
+              </div>
+              <img class="night-star" loading="lazy" src="assets/bashu/art/frog.webp" alt="手执折扇的川戏蛙王蛙三爷" width="620" height="620" />
+              <p class="night-intro">油路一着，火头能连传三跳。横穿油线，绕回烧过的地方。撑到 15 级，等蛙三爷掀开轿帘！</p>
+              <div class="night-links">
+                <a class="pill yellow" href="#bashu-pairs">看 18 种合招<svg class="icon"><use href="#i-arrow" /></svg></a>
+                <a class="pill white" href="#bashu-frog">蛙三爷变脸<svg class="icon"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+            <div class="night-reels">
+              <button type="button" class="night-screen" data-movie="bashu" aria-label="播放巴蜀夜市 30 秒实机集锦">
+                <img loading="lazy" width="960" height="540" src="assets/bashu/covers/highlights.webp" alt="花轿登场，两只小蛙敲鼓，蛙三爷亮出红脸" />
+                <span><span class="play-disc"><svg class="icon"><use href="#i-play" /></svg></span>30 秒实机集锦</span>
+              </button>
+              <div class="night-extras" role="group" aria-label="第二关开局实机">
+                <button type="button" data-movie="prep"><svg class="icon"><use href="#i-play" /></svg>选关备菜</button>
+                <button type="button" data-movie="battle"><svg class="icon"><use href="#i-play" /></svg>夜市开锅</button>
+                <button type="button" data-movie="draft"><svg class="icon"><use href="#i-play" /></svg>升级三选一</button>
+              </div>
+            </div>
           </div>
-          <div class="preview-copy">
-            <span class="eyebrow">第二关预告 · 概念图</span>
-            <h2 id="preview-title">下一锅，南瓜和辣椒！</h2>
-            <p>汉堡街的午高峰刚过，南瓜和辣椒又盯上了你的餐车。它们凑到一起，会使出什么组合技？</p>
-            <p><strong>第二关仍在开发中。</strong>现在可以在第一关挑战霸王大公鸡。</p>
+        </div>
+
+        <div class="night-paper paper">
+          <div class="container night-guide" id="bashu-guide">
+            <span class="night-anchor" id="bashu-food"></span>
+            <span class="night-anchor" id="bashu-pairs"></span>
+            <span class="night-anchor" id="bashu-elites"></span>
+            <span class="night-anchor" id="bashu-frog"></span>
+            <span class="night-anchor" id="bashu-cards"></span>
+            <span class="night-anchor" id="bashu-menu"></span>
+            <div class="section-title"><h3>夜市<em>图鉴</em></h3></div>
+            <div class="night-tabs" hidden role="group" aria-label="切换第二关图鉴">
+              <a href="#bashu-food"><img src="assets/bashu/art/chili.webp" loading="lazy" alt="" />食材</a>
+              <a href="#bashu-pairs"><img src="assets/bashu/art/tofu.webp" loading="lazy" alt="" />双人合招</a>
+              <a href="#bashu-elites"><img src="assets/bashu/art/swordsman.webp" loading="lazy" alt="" />组合精英</a>
+              <a href="#bashu-frog"><img src="assets/bashu/art/mask-red.webp" loading="lazy" alt="" />蛙三爷</a>
+              <a href="#bashu-cards"><img src="assets/bashu/art/gong.webp" loading="lazy" alt="" />升级卡</a>
+              <a href="#bashu-menu"><img src="assets/bashu/art/dish-mapo-tofu.webp" loading="lazy" alt="" />菜谱</a>
+            </div>
+            <div class="night-desk" hidden>
+              <div class="night-example">
+                <div class="night-viewer">
+                  <video id="night-player" playsinline controls muted loop preload="none" width="1024" height="576" aria-describedby="night-lesson"></video>
+                  <button type="button" class="night-start">
+                    <img width="960" height="540" alt="" loading="lazy" />
+                    <span class="play-disc"><svg class="icon"><use href="#i-play" /></svg></span>
+                  </button>
+                  <button type="button" class="night-retry pill yellow" hidden>加载失败，点击重试</button>
+                </div>
+                <div class="night-pager">
+                  <button class="circle white" type="button" aria-label="上一个演示" data-offset="-1"><svg class="icon"><use href="#i-arrow" /></svg></button>
+                  <div>
+                    <h4 id="night-move" aria-live="polite"></h4>
+                    <span id="night-index"></span>
+                    <button type="button" class="night-slow" aria-pressed="false" aria-label="半速回看">半速回看</button>
+                  </div>
+                  <button class="circle yellow" type="button" aria-label="下一个演示" data-offset="1"><svg class="icon"><use href="#i-arrow" /></svg></button>
+                </div>
+                <div id="night-lesson" class="night-lesson"></div>
+              </div>
+              <div class="night-picker">
+                <h4 id="night-group"></h4>
+                <p id="night-tip"></p>
+                <div id="night-options" role="group" aria-labelledby="night-group"></div>
+              </div>
+              <div class="night-menu" hidden>
+                <div class="night-recipe">
+                  <img width="216" height="216" alt="" loading="lazy" />
+                  <div aria-live="polite" aria-atomic="true">
+                    <h4></h4><p class="night-ingredients"></p><p class="night-flavour"></p>
+                  </div>
+                </div>
+                <div class="night-menu-tools">
+                  <button type="button" class="pill white" id="night-dark" aria-pressed="false">看暗黑料理</button>
+                  <button type="button" class="pill yellow" id="night-pick">加入菜单</button>
+                </div>
+                <div class="night-order">
+                  <div><h4>我的三道菜</h4><button type="button" id="night-reset">恢复推荐</button></div>
+                  <div id="night-slots" role="group" aria-label="已选菜谱，点击移除"></div>
+                  <p id="night-shopping" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+            <p class="night-footnote"></p>
+            <noscript>
+              <p>在游戏选关页按 2 进入巴蜀夜市，点「夜市图鉴」可单独练习。</p>
+              <p><a href="assets/bashu/clips/highlights.mp4">第二关集锦</a> · <a href="assets/bashu/clips/procession.mp4">蛙三爷登场</a> · <a href="assets/bashu/clips/strike-gong.mp4">引舌撞锣</a></p>
+            </noscript>
           </div>
         </div>
       </section>
@@ -545,6 +643,9 @@
         </button>
         <button type="button" data-movie="dark">
           <img src="assets/art/hero_dumpling.webp" width="512" height="512" alt="" />包子脸
+        </button>
+        <button type="button" data-movie="bashu">
+          <img src="assets/bashu/art/mask-red.webp" width="160" height="160" alt="" />第二关
         </button>
       </div>
       <p id="movie-desc"></p>

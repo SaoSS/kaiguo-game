@@ -87,7 +87,14 @@ function setMusic(enabled) {
 }
 audioButton.addEventListener('click', () => setMusic(!document.body.classList.contains('sound-on')));
 
+const nightMovies = {
+  bashu: ['第二关 · 巴蜀夜市', '30 秒实机剪辑。看夜市升级卡、豆腐流星锤、回锅斩和蛙三爷变脸。含正式局和图鉴练习。', 'highlights'],
+  prep: ['选关与备菜', '按 2 进巴蜀夜市。选好厨师，再从六道菜里带三道。两个街区分别记住你的菜单。', 'prep'],
+  battle: ['夜市开锅', '正式局开场。先找朝天椒和嫩豆腐，沿着食材掉落的位置走，留一次冲刺躲火线。', 'battle'],
+  draft: ['升级三选一', '点选升级卡，确认后继续战斗。按 C 可以看当前卡牌和累计加成。', 'draft'],
+};
 const movies = {
+  ...nightMovies,
   spit: [
     '暴食黑粉小鸡 · 吐怪炮慢放',
     '盯住地上的红圈。小鸡蓄力时会预判你的走位，怪一飞出来，落点就锁定了。选角时按 F2，练习的最后一招就是吐怪炮。',
@@ -122,14 +129,14 @@ const chapters = all('button', picker);
 all('[data-movie]').forEach((button) =>
   button.addEventListener('click', () => {
     const key = button.dataset.movie;
-    const [title, description] = movies[key];
+    const [title, description, nightClip] = movies[key];
     picker.hidden = !chapters.some((chapter) => chapter.dataset.movie === key);
     chapters.forEach((chapter) => chapter.setAttribute('aria-pressed', String(chapter.dataset.movie === key)));
     find('#movie-title').textContent = title;
-    find('#movie-desc').textContent = key === 'spit' ? description : '早期版本实机 · ' + description;
+    find('#movie-desc').textContent = (nightClip || key === 'spit') ? description : '早期版本实机 · ' + description;
     music.pause();
-    player.poster = 'assets/video/' + key + '.jpg';
-    player.src = 'assets/video/' + key + '.mp4';
+    player.poster = nightClip ? 'assets/bashu/covers/' + nightClip + '.webp' : 'assets/video/' + key + '.jpg';
+    player.src = (nightClip ? 'assets/bashu/clips/' + nightClip : 'assets/video/' + key) + '.mp4';
     player.setAttribute('aria-label', title);
     if (!movieDialog.open) movieDialog.showModal();
     player.play().catch(() => {
@@ -632,9 +639,14 @@ const share = find('#share-dialog');
 const copy = find('#copy');
 const localFile = location.protocol === 'file:';
 const lan = /^(?:localhost$|127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(location.hostname);
-const shareUrl = new URL(location.href);
-shareUrl.hash = '';
-shareUrl.search = '';
+function shareUrl() {
+  const url = new URL(location.href);
+  url.search = '';
+  if (find('nav a[aria-current]')?.hash === '#bashu') {
+    url.hash = url.hash.startsWith('#bashu') ? url.hash : '#bashu';
+  } else url.hash = '';
+  return url.href;
+}
 if (localFile) {
   const posterLink = find('#share-dialog a');
   posterLink.removeAttribute('download');
@@ -652,7 +664,7 @@ find('.share').addEventListener('click', () => {
   share.showModal();
 });
 copy.addEventListener('click', async () => {
-  const text = localFile ? '《开锅！食材大暴走》\n' + find('meta[name=description]').content : shareUrl.href;
+  const text = localFile ? '《开锅！食材大暴走》\n' + find('meta[name=description]').content : shareUrl();
   let success = false;
   try {
     await navigator.clipboard.writeText(text);

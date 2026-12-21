@@ -11,3 +11,15 @@
 喂食图鉴的加成与游戏中 `GameData.GLUTTON_MEALS` 一致。调整数值时同步更新 `main.js` 中的 `meals` 和 `capacity`。
 
 「怪物联动」在 `main.js` 的 `comboGroups` 中按四组维护 16 段实机演示。每招通过 `key` 对应 `assets/video/` 下的同名 MP4 和 JPG，通过 `cast` 引用 `assets/art/monsters/` 下的怪物图。为方便观察拆招，部分片段做了慢放。
+
+## [第二关 · 巴蜀夜市](https://saoss.github.io/kaiguo-game/#bashu)
+
+先看 [30 秒实机集锦](assets/bashu/clips/highlights.mp4)，再点进夜市图鉴。单招演示录自游戏内的练习场，点「半速回看」可放慢动作。
+
+- [六种食材](https://saoss.github.io/kaiguo-game/#bashu-food)与 [18 种双人合招](https://saoss.github.io/kaiguo-game/#bashu-pairs)讲解出招和躲法。
+- [组合精英](https://saoss.github.io/kaiguo-game/#bashu-elites)展示麻婆豆腐、四川双刀客的合体和八个技能。
+- [蛙三爷](https://saoss.github.io/kaiguo-game/#bashu-frog)展示花轿登场、变脸、九招和[引舌撞锣](https://saoss.github.io/kaiguo-game/#bashu-frog/strike-gong)反击。
+- [九张升级卡](https://saoss.github.io/kaiguo-game/#bashu-cards)附带一级实测，数值按等级排列。
+- [夜市菜单](https://saoss.github.io/kaiguo-game/#bashu-menu)支持六选三、食材合计和普通与暗黑料理切换。试配结果仅在本页有效。
+
+图鉴内容和交互由 `bashu.js` 维护。单招的 `key` 对应 `assets/bashu/clips/` 下的 MP4 和 `assets/bashu/covers/` 下的同名 WebP，角色、卡面和菜谱插图在 `assets/bashu/art/`。集锦及三段开局演示与第一关共用 `main.js` 中的弹窗播放器。分享具体招式可使用 `#bashu-分类/片段名`。新增文案时请同步更新 Noto Sans SC Black 字体子集。

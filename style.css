@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Noto SC Heavy';
-  src: url('assets/fonts/heavy.woff2') format('woff2');
+  src: url('assets/fonts/heavy.woff2?v=bashu1') format('woff2');
   font-weight: 900;
   font-display: swap;
 }
@@ -458,7 +458,8 @@ h1 img {
   position: relative;
   z-index: 1;
 }
-.section-title h2 {
+.section-title h2,
+.section-title h3 {
   font-size: inherit;
   position: relative;
   transform: skew(-10deg) rotate(-3deg);
@@ -467,7 +468,8 @@ h1 img {
   isolation: isolate;
   paint-order: stroke fill;
 }
-.section-title h2::after {
+.section-title h2::after,
+.section-title h3::after {
   content: '';
   position: absolute;
   inset: auto -5% -0.1em;
@@ -683,8 +685,7 @@ h1 img {
   background-size: 68px 68px;
   padding: clamp(126px, 9.5vw, 175px) 0;
 }
-.kitchen-grid,
-.preview-grid {
+.kitchen-grid {
   display: grid;
   grid-template-columns: 1fr 1.06fr;
   align-items: center;
@@ -706,8 +707,7 @@ h1 img {
   line-height: 1.35;
   margin: 1.28em 0 0.55em;
 }
-.kitchen-copy p,
-.preview-copy p {
+.kitchen-copy p {
   font-weight: 600;
   font-size: clamp(16px, 1.2vw, 20px);
   line-height: 1.9;
@@ -1038,18 +1038,6 @@ h1 img {
   letter-spacing: 0.05em;
 }
 
-.preview-grid {
-  gap: 3%;
-  padding: 23px 0 clamp(74px, 6vw, 104px);
-  grid-template-columns: 1fr 1.1fr;
-}
-.coming-art img {
-  width: 100%;
-  filter: drop-shadow(2px 5px 0 #98271058);
-}
-.preview-copy {
-  padding-block: 26px;
-}
 .eyebrow {
   display: inline-block;
   font-size: 18px;
@@ -1058,12 +1046,6 @@ h1 img {
   background: url('assets/art/brush.svg') center/100% 100%;
   padding: 10px 26px;
   transform: rotate(-4deg) skew(-8deg);
-}
-.preview h2 {
-  font-size: clamp(34px, 3.1vw, 54px);
-  margin-top: 13px;
-  line-height: 1.35;
-  transform: skew(-8deg);
 }
 footer {
   background: #281813;
@@ -1738,8 +1720,7 @@ dialog[open] {
     width: 23px;
     height: 23px;
   }
-  .kitchen-grid,
-  .preview-grid {
+  .kitchen-grid {
     grid-template-columns: 1fr;
     gap: 44px;
     width: 85%;
@@ -1752,8 +1733,7 @@ dialog[open] {
   .kitchen-copy h3 {
     margin-top: 1.15em;
   }
-  .kitchen-copy p,
-  .preview-copy p {
+  .kitchen-copy p {
     font-size: 16px;
     line-height: 1.78;
   }
@@ -1838,21 +1818,6 @@ dialog[open] {
   }
   .footage {
     padding: 57px 0 91px;
-  }
-  .preview-grid {
-    gap: 10px;
-    padding: 21px 0 75px;
-  }
-  .coming-art img {
-    max-width: 85%;
-    margin: auto;
-  }
-  .preview-copy {
-    padding: 0;
-  }
-  .preview-copy h2 {
-    font-size: clamp(28px, 7.6vw, 36px);
-    letter-spacing: -0.03em;
   }
   .eyebrow {
     font-size: 16px;
@@ -2257,9 +2222,6 @@ dialog[open] {
 .practice-note span {
   margin-left: 0.6em;
 }
-.preview-copy strong {
-  background: linear-gradient(transparent 63%, #fff4a0 63%);
-}
 @media (min-width: 981px) and (max-width: 1190px) {
   nav {
     font-size: 15px;
@@ -2384,14 +2346,14 @@ dialog[open] {
   transform: rotate(180deg);
 }
 .combos,
-.preview,
+.night,
 footer {
   position: relative;
 }
 .combos::before,
 .kitchen::before,
 .footage::before,
-.preview::before,
+.night::before,
 footer::before {
   content: '';
   position: absolute;
@@ -2415,17 +2377,6 @@ footer::before {
 }
 .footage::before {
   clip-path: url(#flour);
-}
-.preview::before {
-  clip-path: url(#rip);
-  background:
-    radial-gradient(#df85352e 1.6px, transparent 1.8px) left bottom / 10px 10px,
-    linear-gradient(90deg, #ffb626, #ffdb40 48%, #ffdf49);
-}
-.preview {
-  background:
-    radial-gradient(#df85352e 1.6px, transparent 1.8px) 0 0/10px 10px,
-    linear-gradient(90deg, #ffb626, #ffdb40 48%, #ffdf49);
 }
 footer::before {
   height: clamp(50px, 4.3vw, 100px);
@@ -2498,7 +2449,7 @@ footer::before {
   }
   .combos::before,
   .footage::before,
-  .preview::before {
+  .night::before {
     height: 63px;
   }
   .kitchen::before {
