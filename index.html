@@ -7,10 +7,10 @@
     <title>开锅！食材大暴走 · 游戏官网</title>
     <meta
       name="description"
-      content="在《开锅！食材大暴走》这款 3D 肉鸽割草游戏里，生菜会抛蛋，培根会当弹弓。看懂怪物联动，反手把追兵做成菜！还有道具流、载具流、猫群流和暗黑料理流等你来试。"
+      content="《开锅！食材大暴走》是一款 3D 肉鸽割草游戏。进化厨具、改装座驾、召回猫群合体，或用暗黑料理炸翻全场。把生菜和鸡蛋引进吐司的夹击圈，还能白捡一份三明治！"
     />
     <meta property="og:title" content="开锅！食材大暴走" />
-    <meta property="og:description" content="一边割草，一边把怪做成菜！来挑你的流派。" />
+    <meta property="og:description" content="用锅铲打保龄球，开坦克送外卖，扔罐头指挥猫群，还是拿暗黑料理炸首领？四位大厨，四种清场绝活！" />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://saoss.github.io/kaiguo-game/" />
     <meta property="og:url" content="https://saoss.github.io/kaiguo-game/" />
@@ -114,8 +114,9 @@
           <a href="#builds">流派图鉴</a>
           <a href="#combos">怪物联动</a>
           <a href="#kitchen">借怪做菜</a>
+          <a href="#boss" class="upcoming">首领攻略</a>
           <a href="#footage">实机集锦</a>
-          <a href="#preview" class="upcoming">新关预告</a>
+          <a href="#preview">新关预告</a>
         </nav>
         <div class="tools">
           <button
@@ -186,7 +187,7 @@
           <div class="section-title">
             <h2 id="builds-title">四大<em>流派</em></h2>
           </div>
-          <p class="intro">玩肉鸽割草，除了升级武器，还能靠什么清场？</p>
+          <p class="intro">同一群追兵，四位大厨各有一招。你想先试谁？</p>
           <div class="crew">
             <article class="build item">
               <div class="portrait">
@@ -199,9 +200,9 @@
                 /><span class="gear" aria-hidden="true"></span>
               </div>
               <div class="build-text">
-                <h3>道具流</h3>
-                <p>滑轮鞋撒辣雾，油烟机吸食材。冲刺一次，两件道具一起干活。</p>
-                <button class="more" type="button" data-build="0" aria-label="查看道具流搭配">
+                <h3>厨具流</h3>
+                <p>四星厨具配齐两种对应配件就能进化。试试保龄铲，拍飞一只，撞倒一排！</p>
+                <button class="more" type="button" data-build="0" aria-label="查看厨具流搭配">
                   查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
                 </button>
               </div>
@@ -218,7 +219,7 @@
               </div>
               <div class="build-text">
                 <h3>载具流</h3>
-                <p>从滑板车起步，靠氮气尾喷清怪。一路改装，开跑车还是小坦克？</p>
+                <p>从滑板车起步，按空格开氮气。改装成跑车甩风刃，或是开坦克撞进怪群！</p>
                 <button class="more" type="button" data-build="1" aria-label="查看载具流搭配">
                   查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
                 </button>
@@ -233,7 +234,7 @@
               </div>
               <div class="build-text">
                 <h3>猫群流</h3>
-                <p>按住空格召回猫群，松手扔出罐头。罐头落在哪，猫就扑到哪！</p>
+                <p>小猫吃怪长大。按住空格召回合体，松手扔罐头，猫群扑向落点！</p>
                 <button class="more" type="button" data-build="2" aria-label="查看猫群流搭配">
                   查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
                 </button>
@@ -251,12 +252,24 @@
               </div>
               <div class="build-text">
                 <h3>暗黑料理流</h3>
-                <p>把残血怪吸进锅，攒满滚出大肉丸。再扔个培根堡，把整群怪吸进黑洞。</p>
+                <p>把残血怪吸进锅，攒满滚出大肉丸。也能走爆破路线，拿菜炸首领！</p>
                 <button class="more" type="button" data-build="3" aria-label="查看暗黑料理流搭配">
                   查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
                 </button>
               </div>
             </article>
+          </div>
+          <div class="stage-route">
+            <h3 id="stage-title"><small>第一关</small>汉堡街·午高峰</h3>
+            <ol aria-labelledby="stage-title">
+              <li><b>开局</b>菜谱四选三</li>
+              <li><b>每次升级</b>强化卡三选一</li>
+              <li><b>6、9、12 级</b>迎战翻面汉堡塔</li>
+              <li>
+                <b>15 级</b>
+                <a href="#boss">击败霸王大公鸡<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
@@ -269,37 +282,10 @@
           <div class="section-title">
             <h2 id="combos-title">怪物<em>联动</em></h2>
           </div>
-          <p class="intro">你在凑流派，怪也在找搭档。同一条培根，遇到鸡蛋和遇到生菜，出的是两套招！</p>
+          <p class="intro">同一颗鸡蛋，生菜拿来抛，培根骑着跑。<span>看 16 招实机演示，学会借怪打怪！</span></p>
+          <div class="combo-groups" role="group" aria-label="选择联动类型"></div>
           <div class="matchup">
-            <div class="combo-select" role="group" aria-label="选择一对食材怪，查看它们的组合技">
-              <button type="button" data-combo="toss" aria-pressed="true">
-                <span class="pair"
-                  ><img loading="lazy" src="assets/art/lettuce_mob.webp" alt="生菜" />＋<img
-                    loading="lazy"
-                    src="assets/art/egg_mob.webp"
-                    alt="鸡蛋"
-                /></span>
-                <span>生菜抛蛋</span><svg class="icon"><use href="#i-arrow" /></svg>
-              </button>
-              <button type="button" data-combo="bowl" aria-pressed="false">
-                <span class="pair"
-                  ><img loading="lazy" src="assets/art/bacon_mob.webp" alt="培根" />＋<img
-                    loading="lazy"
-                    src="assets/art/egg_mob.webp"
-                    alt="鸡蛋"
-                /></span>
-                <span>蛋盾保龄球</span><svg class="icon"><use href="#i-arrow" /></svg>
-              </button>
-              <button type="button" data-combo="sling" aria-pressed="false">
-                <span class="pair"
-                  ><img loading="lazy" src="assets/art/bacon_mob.webp" alt="培根" />＋<img
-                    loading="lazy"
-                    src="assets/art/lettuce_mob.webp"
-                    alt="生菜"
-                /></span>
-                <span>培根弹弓</span><svg class="icon"><use href="#i-arrow" /></svg>
-              </button>
-            </div>
+            <div class="combo-select" role="group" aria-label="选择招式"></div>
             <div class="combo-screen">
               <video
                 id="combo-player"
@@ -308,16 +294,29 @@
                 playsinline
                 controls
                 preload="none"
-                poster="assets/video/toss.jpg"
-                aria-label="生菜抛蛋实机片段"
+                poster="assets/video/ride.jpg"
+                aria-label="培根骑蛋实机片段"
                 aria-describedby="combo-note"
               ></video>
             </div>
-            <div id="combo-note" aria-live="polite">
-              <p><b>出招</b><span>生菜举起鸡蛋，瞄着你站的位置抛过去。</span></p>
-              <p><b>拆招</b><span>趁生菜举蛋时打断它。蛋已经飞出去？等红圈锁定，再闪开。</span></p>
+            <div class="combo-guide">
+              <div id="combo-note" aria-live="polite" aria-atomic="true">
+                <p><b>出招</b><span></span></p>
+                <p><b>拆招</b><span></span></p>
+              </div>
+              <div class="combo-pager">
+                <button class="circle" type="button" data-turn="-1" aria-label="上一招">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+                <strong></strong>
+                <span></span>
+                <button class="circle yellow" type="button" data-turn="1" aria-label="下一招">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
             </div>
           </div>
+          <p class="practice-note">在选角页按 <kbd>F2</kbd>，花 45 秒练习拆招。<span>片段按招式布置怪群并分段录制，部分做了慢放。</span></p>
         </div>
       </section>
 
@@ -331,9 +330,9 @@
               <h2 id="kitchen-title">借怪<em>做菜</em></h2>
             </div>
             <h3>吐司想夹你？让它夹个早餐。</h3>
-            <p>开局从四道菜里选三道，打怪攒食材，边跑边开锅。碰到吐司双胞胎，还有个快招。</p>
+            <p>开局四道菜选三道。捡齐食材，按 E 快速做菜，或按 1、2、3 指定菜谱。出锅后按 Q 选菜，按 F 使用。</p>
             <p>
-              带上滑蛋三明治的菜谱，餐盒留个空位。把生菜和鸡蛋引进黄油印，听到“叮”的一声就闪出去。两片吐司一合，追兵就变成了你的三明治！
+              带上滑蛋三明治的菜谱，餐盒留一格。把生菜和鸡蛋引进黄油印，听到“叮”就从短边闪出去。两片吐司一合，三明治直接进餐盒！借怪做菜后要等 25 秒才能再来一次。
             </p>
             <button type="button" class="pill white" data-movie="sandwich">
               <svg class="icon"><use href="#i-play" /></svg>看借怪做菜实机
@@ -353,6 +352,51 @@
                 <h4></h4>
                 <div class="servings"></div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="boss" class="boss" aria-labelledby="boss-title">
+        <div class="container">
+          <div class="showdown">
+            <div class="rooster-art">
+              <img loading="lazy" width="864" height="864" src="assets/art/rooster.webp" alt="霸王大公鸡举着篮球腾空而起" />
+            </div>
+            <div class="boss-guide">
+              <span class="eyebrow">第一关首领 · 15 级</span>
+              <h2 id="boss-title">霸王大公鸡</h2>
+              <ol class="moves">
+                <li><b>运球三分</b><span>横移躲开铁山靠，在它后仰出手前跑进蛋壳篮筐，诱它投进自家篮筐。半血后小心连投！</span></li>
+                <li><b>高音震场</b><span>看到它挺胸吸气就往外跑。音波响起前，撤出脚下的红圈。</span></li>
+                <li><b>篮球雨</b><span>它一跳舞，篮球就呈扇形飞来。钻过空隙，赶在三颗巨蛋孵化前敲碎它们。你有 2.6 秒！</span></li>
+                <li><b>旋转暴扣</b><span>它跳到空中时不吃伤害。先躲开落点，半血后记得再变向一次，避开第二扣。</span></li>
+              </ol>
+              <p class="opening">投进自家篮筐或最后一扣落地后，它会僵住 <strong>2.2 秒</strong>。抓紧反击，伤害<strong>提高 50%</strong>！</p>
+            </div>
+          </div>
+          <div id="glutton" class="glutton">
+            <div class="chick-guide">
+              <img loading="lazy" width="864" height="864" src="assets/art/glutton.webp" alt="张嘴扑向食材的暴食黑粉小鸡" />
+              <h3>小心吐怪炮！</h3>
+              <p>暴食黑粉小鸡会瞄着你前进的方向吐怪。蓄力时可以打晕它，出嘴后再变向躲。怪物落地后会继续追你，小鸡倒下时还会吐出肚里剩下的怪。</p>
+              <button class="pill yellow" data-movie="spit" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>看吐怪炮实机
+              </button>
+            </div>
+            <div class="feeding" aria-labelledby="feed-title">
+              <h3 id="feed-title">喂它吃什么？</h3>
+              <p>点食材喂小鸡，最多五只。先吃的先吐，吐出后扣掉对应加成。</p>
+              <div class="feed-options" role="group" aria-label="选择喂给小鸡的食材"></div>
+              <div class="stomach">
+                <div class="belly-slots" aria-label="已吞下的食材"></div>
+                <button class="reset-meals" type="button" disabled>重置</button>
+              </div>
+              <div class="feed-result" aria-live="polite" aria-atomic="true">
+                <p class="gains"></p>
+                <p class="next-shot"></p>
+              </div>
+              <button class="pill red fire-meal" type="button" disabled>吐出一只</button>
             </div>
           </div>
         </div>
@@ -421,7 +465,7 @@
               </button>
             </div>
           </div>
-          <p class="reel-note">实机演示采用后期进化配装，怪群为录制专门布置。</p>
+          <p class="reel-note">本节集锦录自早期版本，使用进化配装，怪群为录制专门布置。</p>
           <h3 class="bonus">实机加餐</h3>
           <div class="movies">
             <button class="movie" type="button" data-movie="gameplay">
@@ -458,10 +502,10 @@
             />
           </div>
           <div class="preview-copy">
-            <span class="eyebrow">第二关预告</span>
-            <h2 id="preview-title">南瓜、辣椒也来了！</h2>
-            <p>生菜、鸡蛋和培根只是开胃菜。第二关，南瓜、辣椒等新食材将加入追击。</p>
-            <p>接下来的目标是全食材登场。<strong>每种新怪都会有搭档，能和其他怪打出组合技！</strong></p>
+            <span class="eyebrow">第二关预告 · 概念图</span>
+            <h2 id="preview-title">下一锅，南瓜和辣椒！</h2>
+            <p>汉堡街的午高峰刚过，南瓜和辣椒又盯上了你的餐车。它们凑到一起，会使出什么组合技？</p>
+            <p><strong>第二关仍在开发中。</strong>现在可以在第一关挑战霸王大公鸡。</p>
           </div>
         </div>
       </section>
