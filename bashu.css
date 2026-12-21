@@ -398,7 +398,9 @@
 }
 #night-options strong:not(:first-child) { margin-top: 0.62em; }
 #night-options strong + button,
-[data-page='frog'] #night-options button:first-child { grid-column: 1 / -1; }
+[data-page='frog'] #night-options button:is([data-key='gold'], [data-key='strike-gong']) { grid-column: 1 / -1; }
+#night-options [data-key='gold'] .night-icons img:first-child { margin-right: 0.65em; transform: rotate(-8deg); }
+#night-options [data-key='gold'] .night-icons img + img { margin-left: -0.35em; }
 [data-page='frog'] #night-options button:last-child { border-color: #a52516; color: #98220e; }
 :is([data-page='food'], [data-page='menu'], [data-page='cards']) #night-options button {
   justify-content: center;

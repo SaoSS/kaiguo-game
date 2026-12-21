@@ -18,8 +18,10 @@
 
 - [六种食材](https://saoss.github.io/kaiguo-game/#bashu-food)与 [18 种双人合招](https://saoss.github.io/kaiguo-game/#bashu-pairs)讲解出招和躲法。
 - [组合精英](https://saoss.github.io/kaiguo-game/#bashu-elites)展示麻婆豆腐、四川双刀客的合体和八个技能。
-- [蛙三爷](https://saoss.github.io/kaiguo-game/#bashu-frog)展示花轿登场、变脸、九招和[引舌撞锣](https://saoss.github.io/kaiguo-game/#bashu-frog/strike-gong)反击。
+- [蛙三爷的金脸连招](https://saoss.github.io/kaiguo-game/#bashu-frog/gold)展示腾空连喷三块火豆腐、落地铺油、喷火点燃。另有花轿登场、九招拆解和[引舌撞锣](https://saoss.github.io/kaiguo-game/#bashu-frog/strike-gong)反击。
 - [九张升级卡](https://saoss.github.io/kaiguo-game/#bashu-cards)附带一级实测，数值按等级排列。
 - [夜市菜单](https://saoss.github.io/kaiguo-game/#bashu-menu)支持六选三、食材合计和普通与暗黑料理切换。试配结果仅在本页有效。
+
+开启右上角的音乐后，夜市区播放《开市锣》，切到蛙三爷图鉴时播放《变脸登场》。两首曲子与第二关同步。
 
 图鉴内容和交互由 `bashu.js` 维护。单招的 `key` 对应 `assets/bashu/clips/` 下的 MP4 和 `assets/bashu/covers/` 下的同名 WebP，角色、卡面和菜谱插图在 `assets/bashu/art/`。集锦及三段开局演示与第一关共用 `main.js` 中的弹窗播放器。分享具体招式可使用 `#bashu-分类/片段名`。新增文案时请同步更新 Noto Sans SC Black 字体子集。

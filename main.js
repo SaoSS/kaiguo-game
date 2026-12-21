@@ -50,10 +50,10 @@ function updateNav() {
   currentSection = index;
   links.forEach((link) => link.removeAttribute('aria-current'));
   links[Math.max(0, index)].setAttribute('aria-current', 'location');
+  updateMusicTrack();
 }
 window.addEventListener('scroll', updateNav, { passive: true });
 window.addEventListener('resize', updateNav);
-updateNav();
 
 const music = find('#music');
 const audioButton = find('.audio-toggle');
@@ -70,13 +70,24 @@ function notify(text) {
     toast.hidden = true;
   }, 3000);
 }
+// Reuse the same player and the visitor's sound preference throughout the guide.
+function updateMusicTrack() {
+  const night = links[currentSection]?.hash === '#bashu';
+  const boss = night && find('.night-desk').dataset.page === 'frog';
+  const src = night ? (boss ? 'assets/bashu/changing-faces.m4a' : 'assets/bashu/street.m4a') : 'assets/wok-hop.m4a';
+  if (music.getAttribute('src') === src) return;
+  music.src = src;
+  const name = night ? (boss ? '《变脸登场》' : '《开市锣》') : '游戏音乐';
+  music.dataset.title = name;
+  setMusic(document.body.classList.contains('sound-on'));
+}
 function setMusic(enabled) {
   document.body.classList.toggle('sound-on', enabled);
   audioButton.setAttribute('aria-pressed', String(enabled));
-  const label = enabled ? '暂停游戏音乐' : '播放游戏音乐';
+  const label = (enabled ? '暂停' : '播放') + (music.dataset.title || '游戏音乐');
   audioButton.setAttribute('aria-label', label);
   audioButton.title = label;
-  if (enabled) {
+  if (enabled && !movieDialog.open) {
     music.volume = 0.35;
     music.play().catch((error) => {
       if (error.name === 'AbortError') return;
@@ -87,8 +98,10 @@ function setMusic(enabled) {
 }
 audioButton.addEventListener('click', () => setMusic(!document.body.classList.contains('sound-on')));
 
+updateNav();
+
 const nightMovies = {
-  bashu: ['第二关 · 巴蜀夜市', '30 秒实机剪辑。看夜市升级卡、豆腐流星锤、回锅斩和蛙三爷变脸。含正式局和图鉴练习。', 'highlights'],
+  bashu: ['第二关 · 巴蜀夜市', '30 秒实机集锦。先躲牛油冲刺和狼牙肉棒，再看蛙三爷吞食变脸，腾空喷豆腐、落地泼油点火。', 'highlights'],
   prep: ['选关与备菜', '按 2 进巴蜀夜市。选好厨师，再从六道菜里带三道。两个街区分别记住你的菜单。', 'prep'],
   battle: ['夜市开锅', '正式局开场。先找朝天椒和嫩豆腐，沿着食材掉落的位置走，留一次冲刺躲火线。', 'battle'],
   draft: ['升级三选一', '点选升级卡，确认后继续战斗。按 C 可以看当前卡牌和累计加成。', 'draft'],
@@ -135,8 +148,8 @@ all('[data-movie]').forEach((button) =>
     find('#movie-title').textContent = title;
     find('#movie-desc').textContent = (nightClip || key === 'spit') ? description : '早期版本实机 · ' + description;
     music.pause();
-    player.poster = nightClip ? 'assets/bashu/covers/' + nightClip + '.webp' : 'assets/video/' + key + '.jpg';
-    player.src = (nightClip ? 'assets/bashu/clips/' + nightClip : 'assets/video/' + key) + '.mp4';
+    player.poster = nightClip ? 'assets/bashu/covers/' + nightClip + '.webp?v=gold2' : 'assets/video/' + key + '.jpg';
+    player.src = nightClip ? 'assets/bashu/clips/' + nightClip + '.mp4?v=gold2' : 'assets/video/' + key + '.mp4';
     player.setAttribute('aria-label', title);
     if (!movieDialog.open) movieDialog.showModal();
     player.play().catch(() => {
