@@ -24,4 +24,14 @@
 
 开启右上角的音乐后，夜市区播放《开市锣》，切到蛙三爷图鉴时播放《变脸登场》。两首曲子与第二关同步。
 
-图鉴内容和交互由 `bashu.js` 维护。单招的 `key` 对应 `assets/bashu/clips/` 下的 MP4 和 `assets/bashu/covers/` 下的同名 WebP，角色、卡面和菜谱插图在 `assets/bashu/art/`。集锦及三段开局演示与第一关共用 `main.js` 中的弹窗播放器。分享具体招式可使用 `#bashu-分类/片段名`。新增文案时请同步更新 Noto Sans SC Black 字体子集。
+图鉴内容和交互由 `bashu.js` 维护，双人合招的数据与玩法对比页共用 `assets/bashu/pairs.js`。单招的 `key` 对应 `assets/bashu/clips/` 下的 MP4 和 `assets/bashu/covers/` 下的同名 WebP，角色、卡面和菜谱插图在 `assets/bashu/art/`。集锦及三段开局演示与第一关共用 `main.js` 中的弹窗播放器。分享具体招式可使用 `#bashu-分类/片段名`。新增文案时请同步更新 Noto Sans SC Black 字体子集。
+
+## [玩法对比](https://saoss.github.io/kaiguo-game/compare/)
+
+[30 秒实机](compare/gameplay.mp4) · [一页简报](compare/brief.pdf) · [食材合招表](https://saoss.github.io/kaiguo-game/compare/#combos)
+
+以「选好装备，接下来怎么打」对照四款游戏。点击游戏名可查看资料来源。可点播夜市的双人合招、精英合体、首领吞食和四种大厨打法。局外餐厅养成是规划方向。
+
+- 夜市 6 种食材有 15 种不同食材的搭配，另有 3 种同类合招。图鉴和对比页按同一顺序引用 18 段录像。
+- 每局在一个街区选 3 道不同的菜。汉堡街 4 选 3，夜市 6 选 3，两关共 24 种不计顺序的菜单。
+- `compare/` 是独立静态页面。调整数据时同步核对单页 PDF、实机字幕和分享图，更新 `headline.woff2` 字体子集。二维码指向线上对比页。
