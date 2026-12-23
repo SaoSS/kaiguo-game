@@ -90,7 +90,9 @@
     });
   });
   const clipNotes = {
-    gameplay: '图鉴练习与后期配装实机剪辑，含慢放。餐厅养成为后续规划。',
+    rivals: '首败解锁嘲讽徽章。下一局战斗满 60 秒，宿敌跨关偷袭，片中略去等待时间。',
+    restaurant: '从招牌菜觉醒、特训到经营手账和徽章墙。',
+    gameplay: '当前开发版实机剪辑。含布置怪群、练习场与慢放，略去宿敌出现前的等待。',
     relay: '图鉴练习。冲锋的鸡蛋被生菜接住，直线冲撞变成了抛投。',
     crossfire: '图鉴练习。红线锁定后，往两条火线的交点外侧走。',
     mapo: '图鉴练习。嫩豆腐、朝天椒和藤椒串聚到一起，变成挥着双拳的麻婆豆腐。',
@@ -144,7 +146,7 @@
     for (const top of [true, false]) {
       const face = document.createElement('span');
       const image = new Image(50, 50);
-      image.src = '../assets/bashu/art/' + key + '.webp';
+      image.src = '../assets/bashu/art/' + key + '.webp?v=1223r1';
       image.alt = '';
       face.className = 'food';
       face.setAttribute('aria-hidden','true');
@@ -198,8 +200,8 @@
     $('#full-pair').href = '../#bashu-pairs/' + key;
     pairVideo.setAttribute('aria-label', name + '实机');
     poster.setAttribute('aria-label', '播放' + name);
-    poster.href = '../assets/bashu/clips/' + key + '.mp4?v=gold2';
-    $('img',poster).src = '../assets/bashu/covers/' + key + '.webp?v=gold2';
+    poster.href = '../assets/bashu/clips/' + key + '.mp4?v=1223r1';
+    $('img',poster).src = '../assets/bashu/covers/' + key + '.webp?v=1223r1';
     if (play) {
       const rect = preview.getBoundingClientRect();
       if (rect.top < headline.offsetHeight - 20 || rect.top + $('.media').offsetHeight > innerHeight) {

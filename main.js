@@ -1,5 +1,6 @@
 'use strict';
 
+const mediaUrl = (path) => path + '?v=1223r1';
 const find = (selector, parent = document) => parent.querySelector(selector);
 const all = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -101,24 +102,28 @@ audioButton.addEventListener('click', () => setMusic(!document.body.classList.co
 updateNav();
 
 const nightMovies = {
-  bashu: ['第二关 · 巴蜀夜市', '30 秒实机集锦。先躲牛油冲刺和狼牙肉棒，再看蛙三爷吞食变脸，腾空喷豆腐、落地泼油点火。', 'highlights'],
+  bashu: ['第二关 · 巴蜀夜市', '从选关备菜到烧着的牛油，躲过麻辣重拳和爆炒十八刀，再看蛙三爷的金脸连招和引舌撞锣。', 'highlights'],
   prep: ['选关与备菜', '按 2 进巴蜀夜市。选好厨师，再从六道菜里带三道。两个街区分别记住你的菜单。', 'prep'],
-  battle: ['夜市开锅', '正式局开场。先找朝天椒和嫩豆腐，沿着食材掉落的位置走，留一次冲刺躲火线。', 'battle'],
+  battle: ['夜市开锅', '八级夜市实战演示。用高压爆炸锅炸开缺口，别让油路堵住退路。', 'battle'],
   draft: ['升级三选一', '点选升级卡，确认后继续战斗。按 C 可以看当前卡牌和累计加成。', 'draft'],
 };
 const movies = {
   ...nightMovies,
+  complete: ['四大厨大成集锦 · 44 秒', '翘胡大叔四厨具齐发，骑手换上跑车和坦克，肥橘猫召集猫群，包子脸引爆整盒暗黑料理。成型配装与怪群按演示布置。'],
+  rivals: ['宿敌追击 · 滚蛋追到了夜市', '汉堡街被滚蛋击杀，下一局它在巴蜀夜市偷袭。正式战斗满 60 秒才会出现粉色预警圈，片中略去等待时间。'],
+  bowl: ['霸王大公鸡 · 蛋壳反击', '闪开铁山靠，站进金圈，让后仰三分投进它自己的蛋壳。破绽持续 2.2 秒，趁机反打！'],
+  restaurant: ['开锅后厨 · 收摊后的生意', '用积分觉醒招牌菜、选道具卡、学厨艺。营业款用来升级备菜台和装扮摊位。两关共用 22 枚徽章。'],
   spit: [
     '暴食黑粉小鸡 · 吐怪炮慢放',
-    '盯住地上的红圈。小鸡蓄力时会预判你的走位，怪一飞出来，落点就锁定了。选角时按 F2，练习的最后一招就是吐怪炮。',
+    '盯住地上的红圈。小鸡蓄力时会预判你的走位，怪一飞出来，落点就锁定了。在备菜时按 F2，可以练习拆招。',
   ],
   frenzy: [
     '四大厨轮番清场 · 大成集锦',
-    '旋风刀开路，外卖车甩尾，猫王从天而降，最后一整盒暗黑料理一起炸！分段录制，使用进化配装和专门布置的怪群。',
+    '四大厨轮番清场，蛙三爷变脸。上一局被滚蛋击杀，下一局在夜市找它报仇！实机分段剪辑，使用成型配装和为演示布置的怪群。',
   ],
   uncle: [
     '暴走翘胡大叔 · 旋风刀卷进火海',
-    '黑洞磁吸锅把食材聚到一起，双刃旋风刀横切过去。再踩着风火滑轮鞋，一头扎进下一群怪。',
+    '贪吃连环锅把食材聚到一起，双刃旋风刀横切过去。再踩着风火滑轮鞋，一头扎进下一群怪。',
   ],
   rider: [
     '疯狂外卖小哥 · 跑车与坦克',
@@ -129,32 +134,36 @@ const movies = {
     '魔性包子脸 · 整盒齐爆',
     '太阳蛋接连炸开，培根堡把追兵吸进黑洞。拿到「满盒暗黑齐爆」，装满餐盒就能一次扔出所有料理！',
   ],
-  gameplay: ['骑手迎战霸王大公鸡', '看大叔闪过培根横扫，肥橘猫躲开生菜抛蛋，再看厨具升级和骑手迎战霸王大公鸡。'],
+  gameplay: ['骑手迎战霸王大公鸡', '外卖小哥开跑车穿过篮球雨，避开旋转暴扣，再把后仰三分引进蛋壳。'],
   cats: [
     '猫王重砸与猫群冲锋',
     '看小猫合体，再看两条进化路线。巨无霸猫王跃起重砸，流浪猫大军列队冲锋。',
   ],
-  sandwich: ['借怪做菜', '吐司夹菜、冲断蛋清、诱倒汉堡塔，最后看大公鸡投篮。练习与首领场景分段录制，无声。'],
-  combos: ['培根横扫与食材组合技', '先看培根的横扫，再看它遇上搭档会出什么招。片段取自练习模式，无声。'],
+  sandwich: ['借怪做菜', '先引吐司夹出滑蛋三明治，再用爆浆番茄和汉堡塔反拍做出豪华培根堡。菜谱要带对，餐盒里也得留一格。'],
+  combos: ['培根横扫与食材组合技', '先看培根的横扫，再看它遇上搭档会出什么招。取自练习场，部分动作慢放。'],
 };
 const picker = find('.reel-picker');
 const chapters = all('button', picker);
+const clipSteps = find('.clip-steps');
+function openFilm(title, description, path, cover, chapter = '') {
+  picker.hidden = !chapter || !chapters.some((item) => item.dataset.movie === chapter);
+  chapters.forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.movie === chapter)));
+  clipSteps.hidden = !!chapter;
+  find('#movie-title').textContent = title;
+  find('#movie-desc').textContent = description;
+  music.pause();
+  player.poster = mediaUrl(cover);
+  player.src = mediaUrl(path + '.mp4');
+  player.setAttribute('aria-label', title);
+  if (!movieDialog.open) movieDialog.showModal();
+  player.play().catch(() => { /* 保留系统播放控件 */ });
+}
 all('[data-movie]').forEach((button) =>
   button.addEventListener('click', () => {
     const key = button.dataset.movie;
     const [title, description, nightClip] = movies[key];
-    picker.hidden = !chapters.some((chapter) => chapter.dataset.movie === key);
-    chapters.forEach((chapter) => chapter.setAttribute('aria-pressed', String(chapter.dataset.movie === key)));
-    find('#movie-title').textContent = title;
-    find('#movie-desc').textContent = (nightClip || key === 'spit') ? description : '早期版本实机 · ' + description;
-    music.pause();
-    player.poster = nightClip ? 'assets/bashu/covers/' + nightClip + '.webp?v=gold2' : 'assets/video/' + key + '.jpg';
-    player.src = nightClip ? 'assets/bashu/clips/' + nightClip + '.mp4?v=gold2' : 'assets/video/' + key + '.mp4';
-    player.setAttribute('aria-label', title);
-    if (!movieDialog.open) movieDialog.showModal();
-    player.play().catch(() => {
-      /* Native controls support tap-to-play browsers. */
-    });
+    const path = nightClip ? 'assets/bashu/clips/' + nightClip : 'assets/video/' + key;
+    openFilm(title, description, path, nightClip ? 'assets/bashu/covers/' + nightClip + '.webp' : path + '.jpg', key);
   }),
 );
 movieDialog.addEventListener('close', () => {
@@ -185,7 +194,7 @@ const builds = [
     ['同系配件继续拿', '重复的配件也能叠专精，每级给对应厨具增伤 14%，最多五级。进化后，专精达到四级再加 35%。'],
   ],
   [
-    ['从滑板车起步', '骑手不带厨具，按空格消耗一格氮气冲刺。10 级起，达到对应门槛就有机会抽到进化金卡，一局只能进化一次。'],
+    ['从滑板车起步', '骑手不带厨具。按空格或 Shift 开氮气，冲刺时撞怪不扣血和盾。10 级起满足条件可抽进化金卡，一局只能进化一次。'],
     [
       '极速路线 · 烈焰外卖兰博基尼',
       '靠速度车、尾翼和涡轮把永久移速提到 15 米/秒。临时加速不算。进化后开氮气，甩出追踪风刃，沿路铺火。',
@@ -201,11 +210,11 @@ const builds = [
       '按住召回，松手投罐',
       '按住空格召回猫群。成长已满、品种和体型相同的猫凑齐就能合体，全帮狂暴 4 秒。松手扔罐，集火落点附近的敌人。',
     ],
-    ['专养两种，还是多多益善？', '只解锁并上阵两种猫，合体猫伤害提高 80%。解锁至少三种并拿到「百猫齐鸣」，每个品种都给全帮增伤 25%。'],
+    ['专养两种，还是多多益善？', '只解锁并上阵两种猫，合体猫伤害提高 80%。解锁至少三种并拿到「百猫齐鸣」，每个品种都给全帮增伤 30%。'],
   ],
   [
     ['肉丸路线 · 吸怪下锅', '泼汤拖慢追兵，靠近残血小怪把它们吸进锅。攒满滚出大肉丸，汤勺进化后，大肉丸炸开还会分出两颗小丸。'],
-    ['爆破路线 · 拿菜当炸弹', '把追兵引到首领身边，扔黑洞培根堡聚怪，再接一颗连爆三次的太阳蛋。拿到爆破卡后，每次用菜都能强化泼汤 6 秒。'],
+    ['爆破路线 · 拿菜当炸弹', '把追兵引到首领身边，扔黑洞培根堡聚怪，再接一颗连爆三次的太阳蛋。拿到小苏打或毒汤后，每次用菜都能强化泼汤 6 秒。'],
     ['留一整盒给首领', '拿到金卡「满盒暗黑齐爆」，装满餐盒再按 F 或右键，所有料理一起扔出，威力提高 35%。点餐盒里的单格只扔那一道。'],
   ],
 ];
@@ -295,7 +304,7 @@ function selectDish(index) {
   lineup.replaceChildren();
   ingredients.forEach((material, i) => {
     const img = document.createElement('img');
-    img.src = 'assets/art/' + material + '_mob.webp';
+    img.src = mediaUrl('assets/art/' + material + '_mob.webp');
     img.alt = materialNames[material];
     img.width = img.height = 70;
     if (i) lineup.append('＋');
@@ -334,7 +343,7 @@ function mealImage(kind) {
   const img = document.createElement('img');
   img.alt = materialNames[kind];
   img.width = img.height = 72;
-  img.src = 'assets/art/' + kind + '_mob.webp';
+  img.src = mediaUrl('assets/art/' + kind + '_mob.webp');
   return img;
 }
 function showMeals() {
@@ -397,7 +406,7 @@ resetMeals.addEventListener('click', () => {
 showMeals();
 
 const monsterNames = {
-  egg: '刹不住的滚蛋', lettuce: '接盘生菜', bacon: '松紧带培根', tomato: '碰瓷番茄', toast: '吐司双胞胎',
+  egg: '刹不住的滚蛋', lettuce: '接盘生菜', bacon: '松紧带培根', tomato: '爆浆番茄', toast: '吐司双胞胎',
   mushroom: '蹦床菇', burger_tower: '翻面汉堡塔', glutton_chick: '暴食黑粉小鸡',
 };
 
@@ -457,9 +466,9 @@ const comboGroups = [
     title: '借怪反击',
     moves: [
       {
-        key: 'tomato', name: '番茄碰瓷', cast: ['tomato', 'lettuce'],
-        attack: '番茄挨打后装摔，最多引来四只低阶怪围观。红圈填满时，留在圈里的你和小怪都会挨砸。',
-        counter: '看到问号就让出位置，别把围观的怪推散。等它们被砸晕，再回来补刀。',
+        key: 'tomato', name: '番茄打滑', cast: ['tomato', 'lettuce'],
+        attack: '爆浆番茄倒下时留下一摊持续 6 秒的酱汁。踩进去的食材会打滑，撞上同伴。',
+        counter: '带上豪华培根堡，留一格餐盒。让两种不同的食材相撞，第三种在碰撞点 1.9 米内，就能凑成汉堡。',
       },
       {
         key: 'spring', name: '蹦床菇弹射', cast: ['mushroom', 'egg'],
@@ -485,6 +494,11 @@ const comboGroups = [
         key: 'sweep', name: '培根横扫', cast: ['bacon'],
         attack: '没搭档的培根也能横扫。它会先撑开身体，再沿着整条红道冲过来。',
         counter: '顺着两侧的箭头横移。让培根扑空，它会摔晕 0.85 秒，正好回身反打。',
+      },
+      {
+        key: 'cap', name: '菇帽弹撞', cast: ['mushroom'],
+        attack: '靠太近，蹦床菇会压低菇帽，蓄力 0.7 秒后猛地弹起，震伤圈内的厨师。',
+        counter: '菇帽压扁就离开红圈。让追兵踩上去触发弹射，也能打断这次弹撞。',
       },
       {
         key: 'wheel', name: '汉堡滚轮', cast: ['burger_tower'],
@@ -513,6 +527,7 @@ let currentMove = comboList[0];
 function selectMove(move) {
   currentMove = move;
   const group = comboGroups.find((item) => item.moves.includes(move));
+  moveBar.classList.toggle('five', group.moves.length === 5);
   all('button', groupBar).forEach((button, i) =>
     button.setAttribute('aria-pressed', String(comboGroups[i] === group)),
   );
@@ -525,13 +540,13 @@ function selectMove(move) {
   find('strong', comboPager).textContent = move.name;
   find('span', comboPager).textContent = String(comboList.indexOf(move) + 1).padStart(2, '0') + ' / ' + comboList.length;
   comboPlayer.setAttribute('aria-label', move.name + '实机片段');
-  comboPlayer.poster = 'assets/video/' + move.key + '.jpg';
+  comboPlayer.poster = mediaUrl('assets/video/' + move.key + '.jpg');
 }
 
 function playMove(move) {
   selectMove(move);
   comboPaused = false;
-  comboPlayer.src = 'assets/video/' + move.key + '.mp4';
+  comboPlayer.src = mediaUrl('assets/video/' + move.key + '.mp4');
   comboPlayer.play().catch(() => {});
 }
 
@@ -552,7 +567,7 @@ for (const move of comboList) {
   cast.className = 'cast';
   for (const kind of move.cast) {
     const img = document.createElement('img');
-    img.src = 'assets/art/monsters/' + kind + '.webp';
+    img.src = mediaUrl('assets/art/monsters/' + kind + '.webp');
     img.alt = monsterNames[kind];
     img.width = img.height = 80;
     img.loading = 'lazy';
@@ -580,7 +595,7 @@ function syncCombo() {
     comboPlayer.pause();
     return;
   }
-  if (!comboPlayer.hasAttribute('src')) comboPlayer.src = 'assets/video/' + currentMove.key + '.mp4';
+  if (!comboPlayer.hasAttribute('src')) comboPlayer.src = mediaUrl('assets/video/' + currentMove.key + '.mp4');
   if (!comboPaused) comboPlayer.play().catch(() => {});
 }
 const comboObserver = new IntersectionObserver(
@@ -613,7 +628,7 @@ function syncTeaser() {
     teaser.pause();
     return;
   }
-  if (!teaser.hasAttribute('src')) teaser.src = 'assets/video/teaser.mp4';
+  if (!teaser.hasAttribute('src')) teaser.src = mediaUrl('assets/video/teaser.mp4');
   teaser.play().catch(() => {
     // The poster and full-movie button also work when autoplay is blocked.
   });
@@ -655,7 +670,9 @@ const lan = /^(?:localhost$|127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.
 function shareUrl() {
   const url = new URL(location.href);
   url.search = '';
-  if (find('nav a[aria-current]')?.hash === '#bashu') {
+  if (find('nav a[aria-current]')?.hash === '#rivals') {
+    url.hash = '#rivals';
+  } else if (find('nav a[aria-current]')?.hash === '#bashu') {
     url.hash = url.hash.startsWith('#bashu') ? url.hash : '#bashu';
   } else url.hash = '';
   return url.href;
@@ -703,3 +720,6 @@ copy.addEventListener('click', async () => {
         : '游戏链接已复制。';
   } else find('.share-hint').textContent = text;
 });
+
+// Direct links let a presenter start the selected reel in one tap.
+if (location.hash === '#complete') find('.hero-actions [data-movie="complete"]').click();

@@ -7,10 +7,10 @@
     <title>开锅！食材大暴走 · 游戏官网</title>
     <meta
       name="description"
-      content="《开锅！食材大暴走》是一款 3D 肉鸽割草游戏。逛汉堡街，闯巴蜀夜市！看第二关 18 种食材合招、九张升级卡和蛙三爷的金脸连招实机演示。"
+      content="《开锅！食材大暴走》是一款 3D 肉鸽割草游戏。四位大厨迎战两条美食街，把食材怪打成菜。被怪物击杀？它会把你端上餐盘，下一局带着双倍血量来偷袭！"
     />
     <meta property="og:title" content="开锅！食材大暴走" />
-    <meta property="og:description" content="四位大厨，两条美食街！闯巴蜀夜市，躲过带火的牛油，再接蛙三爷一招“蛙跳喷豆腐”！" />
+    <meta property="og:description" content="上一局把你端上桌，下一局还来偷袭！看 18 种怪物的专属嘲讽、四大厨的新招和两关首领实机。" />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://saoss.github.io/kaiguo-game/" />
     <meta property="og:url" content="https://saoss.github.io/kaiguo-game/" />
@@ -20,12 +20,14 @@
     <meta property="og:image:alt" content="开锅！食材大暴走 · 一边割草，一边把怪做成菜！" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/art/mark.svg" type="image/svg+xml" />
-    <link rel="preload" href="assets/art/kitchen.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=3" />
-    <link rel="stylesheet" href="bashu.css?v=gold2" />
-    <script src="main.js?v=gold2" defer></script>
-    <script src="assets/bashu/pairs.js?v=1" defer></script>
-    <script src="bashu.js?v=3" defer></script>
+    <link rel="preload" href="assets/art/kitchen.webp?v=1223r1" as="image" />
+    <link rel="stylesheet" href="style.css?v=1223r1" />
+    <link rel="stylesheet" href="bashu.css?v=1223r1" />
+    <link rel="stylesheet" href="showcase.css?v=1223r1" />
+    <script src="main.js?v=1223r1" defer></script>
+    <script src="showcase.js?v=1223r1" defer></script>
+    <script src="assets/bashu/pairs.js?v=1223r1" defer></script>
+    <script src="bashu.js?v=1223r1" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -104,7 +106,7 @@
       </symbol>
     </svg>
 
-    <a class="skip" href="#builds">跳到流派介绍</a>
+    <a class="skip" href="#rivals">跳到宿敌追击</a>
     <header class="topbar">
       <div class="nav-wrap">
         <a href="#home" class="brand" aria-label="开锅！食材大暴走 首页"
@@ -114,12 +116,13 @@
         >
         <nav id="nav" aria-label="主导航">
           <a href="#home" aria-current="location">首页</a>
+          <a href="#rivals" class="upcoming">宿敌追击</a>
           <a href="#builds">流派图鉴</a>
           <a href="#combos">怪物联动</a>
           <a href="#kitchen">借怪做菜</a>
           <a href="#boss">首领攻略</a>
           <a href="#footage">实机集锦</a>
-          <a href="#bashu" class="upcoming">巴蜀夜市</a>
+          <a href="#bashu">巴蜀夜市</a>
         </nav>
         <div class="tools">
           <button
@@ -152,8 +155,8 @@
             width="1922"
             height="818"
             fetchpriority="high"
-            src="assets/art/kitchen.webp"
-            alt="戴着小黄鸭头盔的翘胡大叔挥铲出击，肥橘猫紧随其后，生菜、番茄和鸡蛋四散奔逃"
+            src="assets/art/kitchen.webp?v=1223r1"
+            alt="翘胡大叔挥铲出击，肥橘猫紧随其后，食材怪四散奔逃"
           />
           <div class="dots" aria-hidden="true"></div>
           <div class="hero-caption">
@@ -162,7 +165,7 @@
                 width="1705"
                 height="923"
                 fetchpriority="high"
-                src="assets/art/title.webp"
+                src="assets/art/title.webp?v=1223r1"
                 alt="开锅！食材大暴走"
               />
             </h1>
@@ -170,19 +173,53 @@
               <span>一边割草，<strong>一边把怪做成菜！</strong></span>
             </p>
             <div class="hero-actions">
-              <button type="button" data-movie="frenzy" class="big-button red">
+              <button type="button" data-movie="complete" class="big-button red">
                 <span class="play-disc"
                   ><svg class="icon"><use href="#i-play" /></svg></span
-                >观看集锦
+                >大成集锦
               </button>
-              <a href="#bashu" class="big-button white night-link" aria-label="第二关巴蜀夜市，查看实机演示和图鉴">
-                <img src="assets/bashu/art/mask-red.webp" alt="" width="160" height="160" />巴蜀夜市<span>第二关</span>
+              <a href="#rivals" class="big-button white night-link" aria-label="查看宿敌追击和 18 种怪物的嘲讽回放">
+                <img src="assets/art/monsters/egg.webp?v=1223r1" alt="" width="160" height="160" />宿敌追击<span>下局偷袭！</span>
               </a>
             </div>
           </div>
           <span class="glint glint-a"></span><span class="glint glint-b"></span>
         </div>
         <div class="edge" aria-hidden="true"></div>
+      </section>
+
+      <section class="rivals paper" id="rivals" aria-labelledby="rivals-title">
+        <div class="container">
+          <div class="section-title"><h2 id="rivals-title">宿敌<em>追击</em></h2></div>
+          <p class="intro">上一局把你端上桌，下一局还敢来偷袭！</p>
+          <div class="rival-feature">
+            <button class="scene-cover" type="button" data-movie="rivals" aria-label="播放宿敌实机，被滚蛋击杀、嘲讽、下局偷袭和反杀">
+              <img src="assets/video/rivals.jpg?v=1223r1" width="1280" height="720" alt="滚蛋站在餐盘上，嘲讽被击倒的翘胡大叔" />
+              <span class="scene-watch"><svg class="icon"><use href="#i-play" /></svg>看完整追击 <small>00:16</small></span>
+            </button>
+            <div class="chase">
+              <ol>
+                <li><b>被怪物击杀，听它嘲讽</b><p>没机会复活了？看清最后一击，听听它怎么损你。第一次倒在它手里，解锁专属徽章，下局起对它伤害 <strong>+3%</strong>。</p></li>
+                <li><b>下局战斗满 60 秒，小心脚下！</b><p>粉圈亮起 <strong>1.4 秒</strong>后，宿敌带着双倍血量来偷袭。就算从汉堡街换到夜市，它也会追过来。</p></li>
+                <li><b>认准「宿敌」标记，反杀拿积分</b><p>击败它，结算多拿 <strong>40 积分</strong>。这一局后来又输了，复仇奖励也照拿。</p></li>
+              </ol>
+              <details>
+                <summary>又输给同一种怪，会怎么样？</summary>
+                <p>没报仇又被同类击杀，宿敌血量从 2 倍升到 4、8、16 倍，对应奖励 40、80、160、320 积分。每局只来一次，首领会派分身。通关清掉宿敌，徽章永久保留。</p>
+              </details>
+            </div>
+          </div>
+          <div class="taunt-shelf">
+            <div class="shelf-heading">
+              <h3>嘲讽小剧场 <small>18 段实机</small></h3>
+              <div class="districts" role="group" aria-label="选择嘲讽回放的街区">
+                <button type="button" data-district="1" aria-pressed="true">汉堡街</button>
+                <button type="button" data-district="2" aria-pressed="false">巴蜀夜市</button>
+              </div>
+            </div>
+            <div class="taunt-list" aria-label="点选怪物播放嘲讽" role="group"></div>
+          </div>
+        </div>
       </section>
 
       <section id="builds" class="builds paper" aria-labelledby="builds-title">
@@ -196,7 +233,7 @@
               <div class="portrait">
                 <img
                   class="person"
-                  src="assets/art/hero_uncle.webp"
+                  src="assets/art/hero_uncle.webp?v=1223r1"
                   alt="暴走翘胡大叔"
                   width="512"
                   height="512"
@@ -214,7 +251,7 @@
               <div class="portrait">
                 <img
                   class="person"
-                  src="assets/art/hero_nose.webp"
+                  src="assets/art/hero_nose.webp?v=1223r1"
                   alt="疯狂外卖小哥"
                   width="512"
                   height="512"
@@ -222,7 +259,7 @@
               </div>
               <div class="build-text">
                 <h3>载具流</h3>
-                <p>从滑板车起步，按空格开氮气。改装成跑车甩风刃，或是开坦克撞进怪群！</p>
+                <p>按空格开氮气，撞穿怪群。跑车甩出追踪风刃，小坦克边撞边开炮！</p>
                 <button class="more" type="button" data-build="1" aria-label="查看载具流搭配">
                   查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
                 </button>
@@ -230,14 +267,14 @@
             </article>
             <article class="build cats">
               <div class="portrait">
-                <img class="person" src="assets/art/hero_cat.webp" alt="暴躁肥橘猫" width="512" height="512" /><span
+                <img class="person" src="assets/art/hero_cat.webp?v=1223r1" alt="暴躁肥橘猫" width="512" height="512" /><span
                   class="gear"
                   aria-hidden="true"
                 ></span>
               </div>
               <div class="build-text">
                 <h3>猫群流</h3>
-                <p>小猫吃怪长大。按住空格召回合体，松手扔罐头，猫群扑向落点！</p>
+                <p>小猫饿了会回身吃饭。按住空格召回合体，松开投罐，猫群一起扑上去！</p>
                 <button class="more" type="button" data-build="2" aria-label="查看猫群流搭配">
                   查看搭配<svg class="icon"><use href="#i-arrow" /></svg>
                 </button>
@@ -247,7 +284,7 @@
               <div class="portrait">
                 <img
                   class="person"
-                  src="assets/art/hero_dumpling.webp"
+                  src="assets/art/hero_dumpling.webp?v=1223r1"
                   alt="魔性包子脸"
                   width="512"
                   height="512"
@@ -262,6 +299,13 @@
               </div>
             </article>
           </div>
+          <section class="effect-shelf" id="effects" aria-labelledby="effects-title">
+            <div class="shelf-heading">
+              <h3 id="effects-title">厨具进化 <small>点招式看实机</small></h3>
+              <p>集齐 4 把同款厨具，配上 2 种不同的对应配件。</p>
+            </div>
+            <div class="effect-list"></div>
+          </section>
           <div class="stage-route">
             <h3 id="stage-title"><small>第一关</small>汉堡街·午高峰</h3>
             <ol aria-labelledby="stage-title">
@@ -288,13 +332,13 @@
 
       <section id="combos" class="combos" aria-labelledby="combos-title">
         <div class="cameo" aria-hidden="true">
-          <img loading="lazy" width="512" height="512" src="assets/art/lettuce_mob.webp" alt="" />
+          <img loading="lazy" width="512" height="512" src="assets/art/lettuce_mob.webp?v=1223r1" alt="" />
         </div>
         <div class="container">
           <div class="section-title">
             <h2 id="combos-title">怪物<em>联动</em></h2>
           </div>
-          <p class="intro">同一颗鸡蛋，生菜拿来抛，培根骑着跑。<span>看第一关 16 招实机演示，学会借怪打怪！</span> <a class="night-cross" href="#bashu-pairs">第二关 18 种合招<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          <p class="intro">同一颗鸡蛋，生菜拿来抛，培根骑着跑。<span>看第一关 17 招实机演示，学会借怪打怪！</span> <a class="night-cross" href="#bashu-pairs">第二关 18 种合招<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
           <div class="combo-groups" role="group" aria-label="选择联动类型"></div>
           <div class="matchup">
             <div class="combo-select" role="group" aria-label="选择招式"></div>
@@ -306,7 +350,7 @@
                 playsinline
                 controls
                 preload="none"
-                poster="assets/video/ride.jpg"
+                poster="assets/video/ride.jpg?v=1223r1"
                 aria-label="培根骑蛋实机片段"
                 aria-describedby="combo-note"
               ></video>
@@ -328,13 +372,13 @@
               </div>
             </div>
           </div>
-          <p class="practice-note">在选角页按 <kbd>F2</kbd>，花 45 秒练习拆招。<span>片段按招式布置怪群并分段录制，部分做了慢放。</span></p>
+          <p class="practice-note">在备菜页按 <kbd>F2</kbd> 练习拆招。<span>片段按招式布置怪群并分段录制，部分做了慢放。</span></p>
         </div>
       </section>
 
       <section id="kitchen" class="kitchen" aria-labelledby="kitchen-title">
         <div class="cameo" aria-hidden="true">
-          <img loading="lazy" width="512" height="512" src="assets/art/egg_mob.webp" alt="" />
+          <img loading="lazy" width="512" height="512" src="assets/art/egg_mob.webp?v=1223r1" alt="" />
         </div>
         <div class="container kitchen-grid">
           <div class="kitchen-copy">
@@ -342,10 +386,11 @@
               <h2 id="kitchen-title">借怪<em>做菜</em></h2>
             </div>
             <h3>吐司想夹你？让它夹个早餐。</h3>
-            <p>第一关开局，四道菜选三道。捡齐食材，按 E 快速做菜，或按 1、2、3 指定菜谱。出锅后按 Q 选菜，按 F 使用。</p>
+            <p>第一关开局，四道菜选三道。捡齐食材，按 E 快速做菜，或按 1、2、3 指定菜谱。做菜时照常攻击，出锅后按 Q 选菜、按 F 使用。</p>
             <p>
-              带上滑蛋三明治的菜谱，餐盒留一格。把生菜和鸡蛋引进黄油印，听到“叮”就从短边闪出去。两片吐司一合，三明治直接进餐盒！借怪做菜后要等 25 秒才能再来一次。
+              带上滑蛋三明治的菜谱，餐盒留一格。把生菜和鸡蛋引进黄油印，听到“叮”就从短边闪出去。两片吐司一合，三明治直接进餐盒！下次借怪做菜要等 25 秒。
             </p>
+            <p>带上豪华培根堡，再试试另一招。击破爆浆番茄，让生菜、鸡蛋和培根在酱里滑成一团，汉堡就到手了。</p>
             <button type="button" class="pill white" data-movie="sandwich">
               <svg class="icon"><use href="#i-play" /></svg>看借怪做菜实机
             </button>
@@ -374,7 +419,7 @@
         <div class="container">
           <div class="showdown">
             <div class="rooster-art">
-              <img loading="lazy" width="864" height="864" src="assets/art/rooster.webp" alt="霸王大公鸡举着篮球腾空而起" />
+              <img loading="lazy" width="864" height="864" src="assets/art/rooster.webp?v=1223r1" alt="穿背带裤、握紧拳头的霸王大公鸡" />
             </div>
             <div class="boss-guide">
               <span class="eyebrow">第一关首领 · 15 级</span>
@@ -383,15 +428,16 @@
                 <li><b>运球三分</b><span>横移躲开铁山靠，在它后仰出手前跑进蛋壳篮筐，诱它投进自家篮筐。半血后小心连投！</span></li>
                 <li><b>高音震场</b><span>看到它挺胸吸气就往外跑。音波响起前，撤出脚下的红圈。</span></li>
                 <li><b>篮球雨</b><span>它一跳舞，篮球就呈扇形飞来。钻过空隙，赶在三颗巨蛋孵化前敲碎它们。你有 2.6 秒！</span></li>
-                <li><b>旋转暴扣</b><span>它跳到空中时不吃伤害。先躲开落点，半血后记得再变向一次，避开第二扣。</span></li>
+                <li><b>旋转暴扣</b><span>它跳到空中时不吃伤害。先躲开落点，半血后还有第二扣，困难模式会重新瞄准。</span></li>
               </ol>
               <p class="opening">投进自家篮筐或最后一扣落地后，它会僵住 <strong>2.2 秒</strong>。抓紧反击，伤害<strong>提高 50%</strong>！</p>
+              <button type="button" class="pill yellow hoop" data-movie="bowl"><svg class="icon"><use href="#i-play" /></svg>看蛋壳反击</button>
               <a class="night-cross" href="#bashu-frog">第二关首领 · 蛙三爷<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
             </div>
           </div>
           <div id="glutton" class="glutton">
             <div class="chick-guide">
-              <img loading="lazy" width="864" height="864" src="assets/art/glutton.webp" alt="张嘴扑向食材的暴食黑粉小鸡" />
+              <img loading="lazy" width="864" height="864" src="assets/art/glutton.webp?v=1223r1" alt="头顶蛋壳的暴食黑粉小鸡" />
               <h3>小心吐怪炮！</h3>
               <p>暴食黑粉小鸡会瞄着你前进的方向吐怪。蓄力时可以打晕它，出嘴后再变向躲。怪物落地后会继续追你，小鸡倒下时还会吐出肚里剩下的怪。</p>
               <button class="pill yellow" data-movie="spit" type="button">
@@ -418,11 +464,11 @@
 
       <section id="footage" class="footage paper" aria-labelledby="footage-title">
         <div class="cameo" aria-hidden="true">
-          <img loading="lazy" width="512" height="512" src="assets/art/bacon_mob.webp" alt="" />
+          <img loading="lazy" width="512" height="512" src="assets/art/bacon_mob.webp?v=1223r1" alt="" />
         </div>
         <div class="container">
           <div class="section-title">
-            <h2 id="footage-title">大成<em>集锦</em></h2>
+            <h2 id="footage-title">实机<em>集锦</em></h2>
           </div>
           <p class="intro">整屏的怪，够不够四位大厨炒一盘？</p>
           <div class="highlights">
@@ -435,14 +481,14 @@
                 playsinline
                 loop
                 preload="none"
-                poster="assets/video/frenzy.jpg"
+                poster="assets/video/complete.jpg?v=1223r1"
                 aria-hidden="true"
               ></video>
-              <button class="reel-play" type="button" data-movie="frenzy">
+              <button class="reel-play" type="button" data-movie="complete">
                 <span class="play-disc"
                   ><svg class="icon"><use href="#i-play" /></svg
                 ></span>
-                <span>四大厨轮番清场</span><small>00:26</small>
+                <span>四大厨大成集锦</span><small>00:44</small>
               </button>
               <button type="button" class="circle teaser-toggle" aria-label="暂停集锦预览" hidden>
                 <svg class="icon"><use href="#i-pause" /></svg>
@@ -450,28 +496,28 @@
             </div>
             <div class="solos" role="group" aria-label="单人高光">
               <button type="button" class="solo item" data-movie="uncle">
-                <img loading="lazy" src="assets/art/hero_uncle.webp" alt="" width="512" height="512" />
+                <img loading="lazy" src="assets/art/hero_uncle.webp?v=1223r1" alt="" width="512" height="512" />
                 <span>翘胡大叔<small>旋风刀卷进火海</small></span>
                 <span class="play-disc"
                   ><svg class="icon"><use href="#i-play" /></svg
                 ></span>
               </button>
               <button type="button" class="solo motor" data-movie="rider">
-                <img loading="lazy" src="assets/art/hero_nose.webp" alt="" width="512" height="512" />
+                <img loading="lazy" src="assets/art/hero_nose.webp?v=1223r1" alt="" width="512" height="512" />
                 <span>外卖小哥<small>跑车漂移，坦克开道</small></span>
                 <span class="play-disc"
                   ><svg class="icon"><use href="#i-play" /></svg
                 ></span>
               </button>
               <button type="button" class="solo cats" data-movie="cat">
-                <img loading="lazy" src="assets/art/hero_cat.webp" alt="" width="512" height="512" />
+                <img loading="lazy" src="assets/art/hero_cat.webp?v=1223r1" alt="" width="512" height="512" />
                 <span>肥橘猫<small>猫王一屁股坐扁全场</small></span>
                 <span class="play-disc"
                   ><svg class="icon"><use href="#i-play" /></svg
                 ></span>
               </button>
               <button type="button" class="solo dark" data-movie="dark">
-                <img loading="lazy" src="assets/art/hero_dumpling.webp" alt="" width="512" height="512" />
+                <img loading="lazy" src="assets/art/hero_dumpling.webp?v=1223r1" alt="" width="512" height="512" />
                 <span>包子脸<small>黑洞聚怪，整盒齐爆</small></span>
                 <span class="play-disc"
                   ><svg class="icon"><use href="#i-play" /></svg
@@ -479,27 +525,43 @@
               </button>
             </div>
           </div>
-          <p class="reel-note">四大厨集锦录自早期版本，使用进化配装和为录制布置的怪群。</p>
+          <p class="reel-note">取自当前开发版。大成配装和怪群为演示布置，部分招式慢放，宿敌片段略去等待时间。</p>
+          <button class="night-bonus" type="button" data-movie="frenzy">
+            <img loading="lazy" width="160" height="160" src="assets/art/monsters/egg.webp?v=1223r1" alt="" />
+            <span>四大厨与宿敌追击</span><span>32 秒实机</span><svg class="icon"><use href="#i-play" /></svg>
+          </button>
           <button class="night-bonus" type="button" data-movie="bashu">
-            <img loading="lazy" width="160" height="160" src="assets/bashu/art/mask-gold.webp" alt="" />
+            <img loading="lazy" width="160" height="160" src="assets/bashu/art/mask-gold.webp?v=1223r1" alt="" />
             <span>第二关 · 巴蜀夜市</span><span>30 秒实机</span><svg class="icon"><use href="#i-play" /></svg>
           </button>
+          <div class="restaurant-spot" id="restaurant">
+            <button class="scene-cover" data-movie="restaurant" type="button" aria-label="播放开锅后厨实机">
+              <img loading="lazy" src="assets/restaurant/home.webp?v=1223r1" width="1440" height="810" alt="包子脸在巴蜀夜市的后厨摊位" />
+              <span class="scene-watch"><svg class="icon"><use href="#i-play" /></svg>逛逛后厨 <small>00:23</small></span>
+            </button>
+            <div>
+              <h3>收摊，回后厨！</h3>
+              <p>把积分花在招牌菜、道具卡和 15 级厨艺特训上。主菜全效，配菜减半，四星能换分支，五星自动觉醒。</p>
+              <p>翻开经营手账接外送单，用营业款升级两条街的备菜台。徽章墙收着 22 枚徽章，还能重播怪物的嘲讽。</p>
+              <a href="#rivals" class="night-cross">看嘲讽小剧场<svg class="icon"><use href="#i-arrow" /></svg></a>
+            </div>
+          </div>
           <h3 class="bonus">实机加餐</h3>
           <div class="movies">
             <button class="movie" type="button" data-movie="gameplay">
-              <img loading="lazy" width="1440" height="810" src="assets/video/gameplay.jpg" alt="" /><span
+              <img loading="lazy" width="1440" height="810" src="assets/video/gameplay.jpg?v=1223r1" alt="" /><span
                 class="play-disc"
                 ><svg class="icon"><use href="#i-play" /></svg></span
               ><span class="movie-label">骑手迎战霸王大公鸡<small>00:17</small></span>
             </button>
             <button class="movie" type="button" data-movie="cats">
-              <img loading="lazy" width="1440" height="810" src="assets/video/cats.jpg" alt="" /><span
+              <img loading="lazy" width="1440" height="810" src="assets/video/cats.jpg?v=1223r1" alt="" /><span
                 class="play-disc"
                 ><svg class="icon"><use href="#i-play" /></svg></span
               ><span class="movie-label">猫王重砸与猫群冲锋<small>00:11</small></span>
             </button>
             <button class="movie" type="button" data-movie="combos">
-              <img loading="lazy" width="1280" height="720" src="assets/video/combos.jpg" alt="" /><span
+              <img loading="lazy" width="1280" height="720" src="assets/video/combos.jpg?v=1223r1" alt="" /><span
                 class="play-disc"
                 ><svg class="icon"><use href="#i-play" /></svg></span
               ><span class="movie-label">培根横扫与食材组合技<small>00:16</small></span>
@@ -514,11 +576,11 @@
           <div class="container night-stage">
             <div class="night-bill">
               <div class="night-heading">
-                <span class="eyebrow">第二关 · 高难度</span>
+                <span class="eyebrow">第二关 · 普通 / 困难</span>
                 <h2 id="night-title">巴蜀<em>夜市</em></h2>
                 <p>掌柜说，只有“微微辣”。</p>
               </div>
-              <img class="night-star" loading="lazy" src="assets/bashu/art/frog.webp" alt="手执折扇的川戏蛙王蛙三爷" width="620" height="620" />
+              <img class="night-star" loading="lazy" src="assets/bashu/art/frog.webp?v=1223r1" alt="手执折扇的川戏蛙王蛙三爷" width="620" height="620" />
               <p class="night-intro">牛油一着火，撒腿就追！撑到 15 级，盯住蛙三爷吃了什么。小心他跳起来喷豆腐，落地再把油路点着！</p>
               <div class="night-links">
                 <a class="pill yellow" href="#bashu-pairs">看 18 种合招<svg class="icon"><use href="#i-arrow" /></svg></a>
@@ -527,7 +589,7 @@
             </div>
             <div class="night-reels">
               <button type="button" class="night-screen" data-movie="bashu" aria-label="播放巴蜀夜市 30 秒实机集锦">
-                <img loading="lazy" width="960" height="540" src="assets/bashu/covers/highlights.webp" alt="花轿登场，两只小蛙敲鼓，蛙三爷亮出红脸" />
+                <img loading="lazy" width="960" height="540" src="assets/bashu/covers/highlights.webp?v=1223r1" alt="花轿登场，两只小蛙敲鼓，蛙三爷亮出红脸" />
                 <span><span class="play-disc"><svg class="icon"><use href="#i-play" /></svg></span>30 秒实机集锦</span>
               </button>
               <div class="night-extras" role="group" aria-label="第二关开局实机">
@@ -548,13 +610,14 @@
             <span class="night-anchor" id="bashu-cards"></span>
             <span class="night-anchor" id="bashu-menu"></span>
             <div class="section-title"><h3>夜市<em>图鉴</em></h3></div>
+            <p class="intro">两条街都能选普通或困难。普通按起手方向出招，困难会在连招中重新瞄准。下方有些演示录于困难模式。</p>
             <div class="night-tabs" hidden role="group" aria-label="切换第二关图鉴">
-              <a href="#bashu-food"><img src="assets/bashu/art/chili.webp" loading="lazy" alt="" />食材</a>
-              <a href="#bashu-pairs"><img src="assets/bashu/art/tofu.webp" loading="lazy" alt="" />双人合招</a>
-              <a href="#bashu-elites"><img src="assets/bashu/art/swordsman.webp" loading="lazy" alt="" />组合精英</a>
-              <a href="#bashu-frog"><img src="assets/bashu/art/mask-red.webp" loading="lazy" alt="" />蛙三爷</a>
-              <a href="#bashu-cards"><img src="assets/bashu/art/gong.webp" loading="lazy" alt="" />升级卡</a>
-              <a href="#bashu-menu"><img src="assets/bashu/art/dish-mapo-tofu.webp" loading="lazy" alt="" />菜谱</a>
+              <a href="#bashu-food"><img src="assets/bashu/art/chili.webp?v=1223r1" loading="lazy" alt="" />食材</a>
+              <a href="#bashu-pairs"><img src="assets/bashu/art/tofu.webp?v=1223r1" loading="lazy" alt="" />双人合招</a>
+              <a href="#bashu-elites"><img src="assets/bashu/art/swordsman.webp?v=1223r1" loading="lazy" alt="" />组合精英</a>
+              <a href="#bashu-frog"><img src="assets/bashu/art/mask-red.webp?v=1223r1" loading="lazy" alt="" />蛙三爷</a>
+              <a href="#bashu-cards"><img src="assets/bashu/art/gong.webp?v=1223r1" loading="lazy" alt="" />升级卡</a>
+              <a href="#bashu-menu"><img src="assets/bashu/art/dish-mapo-tofu.webp?v=1223r1" loading="lazy" alt="" />菜谱</a>
             </div>
             <div class="night-desk" hidden>
               <div class="night-example">
@@ -603,7 +666,7 @@
             <p class="night-footnote"></p>
             <noscript>
               <p>在游戏选关页按 2 进入巴蜀夜市，点「夜市图鉴」可单独练习。</p>
-              <p><a href="assets/bashu/clips/highlights.mp4?v=gold2">第二关集锦</a> · <a href="assets/bashu/clips/gold.mp4?v=gold2">金脸连招</a> · <a href="assets/bashu/clips/procession.mp4">蛙三爷登场</a> · <a href="assets/bashu/clips/strike-gong.mp4">引舌撞锣</a></p>
+              <p><a href="assets/bashu/clips/highlights.mp4?v=1223r1">第二关集锦</a> · <a href="assets/bashu/clips/gold.mp4?v=1223r1">金脸连招</a> · <a href="assets/bashu/clips/procession.mp4?v=1223r1">蛙三爷登场</a> · <a href="assets/bashu/clips/strike-gong.mp4?v=1223r1">引舌撞锣</a></p>
             </noscript>
           </div>
         </div>
@@ -629,25 +692,33 @@
         </button>
       </div>
       <video id="player" controls playsinline preload="none" aria-describedby="movie-desc"></video>
-      <div class="reel-picker" role="group" aria-label="切换大成集锦" hidden>
-        <button type="button" data-movie="frenzy">
-          <svg class="icon"><use href="#i-play" /></svg>合集
+      <div class="reel-picker" role="group" aria-label="切换实机集锦" hidden>
+        <button type="button" data-movie="complete">
+          <svg class="icon"><use href="#i-play" /></svg>大成
         </button>
         <button type="button" data-movie="uncle">
-          <img src="assets/art/hero_uncle.webp" width="512" height="512" alt="" />大叔
+          <img src="assets/art/hero_uncle.webp?v=1223r1" width="512" height="512" alt="" />大叔
         </button>
         <button type="button" data-movie="rider">
-          <img src="assets/art/hero_nose.webp" width="512" height="512" alt="" />骑手
+          <img src="assets/art/hero_nose.webp?v=1223r1" width="512" height="512" alt="" />骑手
         </button>
         <button type="button" data-movie="cat">
-          <img src="assets/art/hero_cat.webp" width="512" height="512" alt="" />橘猫
+          <img src="assets/art/hero_cat.webp?v=1223r1" width="512" height="512" alt="" />橘猫
         </button>
         <button type="button" data-movie="dark">
-          <img src="assets/art/hero_dumpling.webp" width="512" height="512" alt="" />包子脸
+          <img src="assets/art/hero_dumpling.webp?v=1223r1" width="512" height="512" alt="" />包子脸
         </button>
         <button type="button" data-movie="bashu">
-          <img src="assets/bashu/art/mask-red.webp" width="160" height="160" alt="" />第二关
+          <img src="assets/bashu/art/mask-red.webp?v=1223r1" width="160" height="160" alt="" />第二关
         </button>
+        <button type="button" data-movie="frenzy">混剪</button>
+        <button type="button" data-movie="rivals"><img alt="" width="160" height="160" src="assets/art/monsters/egg.webp?v=1223r1" />宿敌</button>
+      </div>
+      <div class="clip-steps" hidden>
+        <button type="button" data-clip-step="-1">上一段</button>
+        <span aria-live="polite"></span>
+        <button type="button" data-clip-step="1">下一段</button>
+        <button type="button" class="play-through" aria-pressed="false">连播</button>
       </div>
       <p id="movie-desc"></p>
     </dialog>
@@ -685,13 +756,13 @@
       <img
         class="poster"
         loading="lazy"
-        src="assets/poster.jpg"
+        src="assets/poster.jpg?v=1223r1"
         width="1200"
         height="630"
         alt="开锅！食材大暴走 游戏海报"
       />
       <div class="share-options">
-        <a class="pill yellow" href="assets/poster.jpg" download="开锅！食材大暴走-游戏海报.jpg"
+        <a class="pill yellow" href="assets/poster.jpg?v=1223r1" download="开锅！食材大暴走-游戏海报.jpg"
           ><svg class="icon"><use href="#i-save" /></svg>保存海报</a
         >
         <button class="pill white" id="copy" type="button">

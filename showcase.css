@@ -1,0 +1,90 @@
+/* The replay collection shares the existing comic headings, paper and film player. */
+@media(min-width:981px) {
+  .nav-wrap {width:min(94%,1620px);gap:16px}
+  #nav {gap:clamp(15px,1.72vw,34px);font-size:clamp(15px,1.16vw,21px);padding-right:0}
+}
+@media(min-width:981px) and (max-width:1130px) {
+  .tools .share span {display:none}
+  .tools .share {padding:0;width:42px}
+  #nav {font-size:14px;gap:13px}
+}
+@media(max-width:980px) {
+  #nav.open {display:grid;grid-template-columns:repeat(4,max-content);gap:5px 5vw;max-height:70dvh;overflow:auto}
+}
+.rivals {padding:clamp(28px,3vw,56px) 0 clamp(44px,5vw,90px)}
+.rival-feature,.restaurant-spot {display:grid;grid-template-columns:1.4fr 1fr;gap:4%;align-items:center;margin-top:34px}
+.scene-cover {display:block;position:relative;width:100%;overflow:hidden;border-radius:22px;border:3px solid var(--ink);box-shadow:4px 6px var(--ink);background:#1f2d51}
+.scene-cover>img {width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .25s}
+.scene-watch {position:absolute;left:3%;bottom:6%;display:flex;align-items:center;gap:.4em;font-size:clamp(15px,1.25vw,22px);color:white;background:#d92917;border:2px solid var(--ink);border-radius:2em;padding:.62em .92em;box-shadow:1px 3px var(--ink)}
+.scene-watch small {font-size:.72em}
+.scene-watch .icon,.hoop .icon {width:1.1em;height:1.1em}
+.chase ol {list-style:none;padding:0;counter-reset:chase;margin:0}
+.chase li {position:relative;counter-increment:chase;padding-left:46px}
+.chase li+li {margin-top:17px}
+.chase li::before {position:absolute;left:0;top:2px;content:counter(chase);display:grid;place-items:center;line-height:1;font:900 19px var(--type);border:2px solid var(--ink);background:var(--butter);border-radius:50%;box-shadow:1px 2px var(--ink);width:30px;height:30px;transform:rotate(-7deg)}
+.chase b {font:900 clamp(17px,1.43vw,23px)/1.35 var(--type)}
+.chase p,.restaurant-spot p,.shelf-heading p {margin:5px 0 0;color:#563e2d;line-height:1.65;font-size:clamp(15px,1.1vw,18px);font-weight:550}
+.chase strong,.chase summary {color:#b82e19;font-weight:800}
+.chase details {margin:14px 0 0 46px}
+.chase summary{cursor:pointer}
+.taunt-shelf,.effect-shelf {margin-top:42px}
+.shelf-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.shelf-heading h3,.restaurant-spot h3 {font-size:clamp(24px,2.05vw,36px);transform:skew(-6deg);line-height:1.4}
+.shelf-heading small {display:inline-block;font-size:.53em;vertical-align:middle;background:var(--butter);border-radius:6px;padding:.25em .55em;transform:rotate(-3deg)}
+.districts,.clip-steps:not([hidden]) {display:flex;gap:9px;align-items:center;justify-content:center}
+.districts button,.clip-steps button {background:var(--milk);border:2px solid var(--ink);border-radius:12px;padding:.48em 1em;box-shadow:1px 2px var(--ink);font-size:15px}
+.districts [aria-pressed=true],.clip-steps [aria-pressed=true] {background:var(--butter)}
+.taunt-list,.effect-list {display:grid;gap:clamp(8px,1vw,16px)}
+.taunt-list{grid-template-columns:repeat(9,minmax(0,1fr))}
+.effect-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.effect-list button,.taunt-list button {display:flex;position:relative;align-items:center;justify-content:center;background:#fffdf4;border:2px solid var(--ink);border-radius:15px;box-shadow:2px 3px var(--ink);transition:transform .15s,background .15s}
+.taunt-list button {flex-direction:column;gap:6px;font-size:clamp(13px,1.08vw,17px);padding:8px 0 11px;white-space:nowrap}
+.taunt-list img {width:83%;aspect-ratio:1;object-fit:contain}
+.taunt-list button:after,.effect-list button:after {content:"";width:18px;height:18px;background:#d62d1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M5 4 12 8 5 12Z'/%3E%3C/svg%3E") center/cover;border:1.5px solid var(--ink);border-radius:50%;flex-shrink:0}
+.taunt-list button:after {position:absolute;right:5px;top:5px}
+.effect-list button{justify-content:space-between;gap:.4em;padding:6px 7% 6px 3%;font-size:clamp(16px,1.34vw,22px)}
+.effect-list img{width:30%;aspect-ratio:1;object-fit:contain}
+.restaurant-spot{grid-template-columns:1.1fr 1fr;text-align:left;margin:42px auto 0}
+.restaurant-spot p {margin:.75em auto}
+.clip-steps:not([hidden]){margin:14px auto 0}
+.clip-steps span {font-weight:850;min-width:60px;text-align:center}
+.reel-picker {flex-wrap:wrap}
+.hoop{margin:16px 12px 0 0}
+@media(hover:hover){
+ .taunt-list button:hover,.effect-list button:hover{transform:translateY(-4px);background:#ffed98}
+ .scene-cover:hover img{transform:scale(1.03)}
+}
+@media(min-width:801px){.combo-select.five{grid-template-rows:repeat(5,1fr)}.combo-select.five img {max-height:70px;object-fit:contain}}
+@media(max-width:980px){
+ .taunt-list button {font-size:12px}
+ .effect-list button{padding:6px;gap:4px;font-size:15px}
+ .chase li{padding-left:37px}
+ .rival-feature{grid-template-columns:1.12fr 1fr;gap:3%}
+ .chase details{margin-left:37px}
+}
+@media(max-width:800px){
+ .rival-feature,.restaurant-spot {grid-template-columns:1fr;gap:25px;margin-top:22px}
+ .effect-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .taunt-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .taunt-list img{width:70%;max-width:102px}
+ .taunt-list button{font-size:clamp(13px,3.45vw,17px)}
+ .chase b{font-size:18px}
+ .chase li{padding-left:43px}
+ .chase details{margin-left:43px}
+ .scene-watch{font-size:13px;left:2%;bottom:4%;padding:.55em .77em}
+ .scene-watch small{display:none}
+ .shelf-heading{margin-bottom:16px}
+ .effect-list button {font-size:clamp(12px,3.4vw,19px);padding:4px 5% 4px 2%}
+ .taunt-shelf,.effect-shelf{margin-top:30px}
+ .scene-cover{border-radius:15px}
+ .clip-steps:not([hidden]){gap:6px}
+ .clip-steps button {font-size:13px;padding:.48em .72em}
+ .movie-top h2{font-size:17px}
+ .movie-top .close{flex-shrink:0}
+}
+@media(max-width:570px){
+ #nav.open {grid-template-columns:repeat(2,max-content);gap:3px 15vw}
+ .effect-list button:after{width:15px;height:15px}
+ .districts {display:grid;grid-template-columns:1fr 1fr;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.scene-cover>img,.taunt-list button,.effect-list button{transition:none}}
