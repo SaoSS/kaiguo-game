@@ -8,9 +8,13 @@
 
 本仓库仅包含官网页面和宣传素材，由 GitHub Pages 从 `main` 分支根目录发布。可直接打开 `index.html` 预览。字体授权见 [OFL.txt](assets/fonts/OFL.txt)。
 
+[44 秒大成集锦](assets/video/complete.mp4) · [32 秒战斗与宿敌混剪](assets/video/frenzy.mp4) · [宿敌追击](https://saoss.github.io/kaiguo-game/#rivals) · [后厨实机](assets/video/restaurant.mp4)
+
+首页和实机集锦区共用播放器。宿敌示例从汉堡街败给滚蛋开始，到巴蜀夜市反杀同一宿敌结束，省略了等待时间。两关共 18 段战败回放，另有 8 段进化厨具演示。片段名称、台词、配方及连播由 `showcase.js` 维护，媒体位于 `assets/rivals/` 和 `assets/effects/`。战斗片段取自开发版，含指定配装、练习、布置怪群以及慢放。
+
 喂食图鉴的加成与游戏中 `GameData.GLUTTON_MEALS` 一致。调整数值时同步更新 `main.js` 中的 `meals` 和 `capacity`。
 
-「怪物联动」在 `main.js` 的 `comboGroups` 中按四组维护 16 段实机演示。每招通过 `key` 对应 `assets/video/` 下的同名 MP4 和 JPG，通过 `cast` 引用 `assets/art/monsters/` 下的怪物图。为方便观察拆招，部分片段做了慢放。
+「怪物联动」在 `main.js` 的 `comboGroups` 中按四组维护 17 段实机演示。每招通过 `key` 对应 `assets/video/` 下的同名 MP4 和 JPG，通过 `cast` 引用 `assets/art/monsters/` 下的怪物图。为方便观察拆招，部分片段做了慢放。
 
 ## [第二关 · 巴蜀夜市](https://saoss.github.io/kaiguo-game/#bashu)
 
@@ -30,7 +34,7 @@
 
 [30 秒实机](compare/gameplay.mp4) · [一页简报](compare/brief.pdf) · [食材合招表](https://saoss.github.io/kaiguo-game/compare/#combos)
 
-以「选好装备，接下来怎么打」对照四款游戏。点击游戏名可查看资料来源。可点播夜市的双人合招、精英合体、首领吞食和四种大厨打法。局外餐厅养成是规划方向。
+以「选好装备，接下来怎么打」对照四款游戏。点击游戏名可查看资料来源。可点播夜市的双人合招、精英合体、首领吞食和四种大厨打法。还可查看宿敌追击、嘲讽徽章与后厨成长实机。
 
 - 夜市 6 种食材有 15 种不同食材的搭配，另有 3 种同类合招。图鉴和对比页按同一顺序引用 18 段录像。
 - 每局在一个街区选 3 道不同的菜。汉堡街 4 选 3，夜市 6 选 3，两关共 24 种不计顺序的菜单。
