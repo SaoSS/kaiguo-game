@@ -21,13 +21,14 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/art/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/art/kitchen.webp?v=1228city2" as="image" />
-    <link rel="stylesheet" href="style.css?v=1228city2" />
+    <link rel="stylesheet" href="style.css?v=1228moves1" />
     <link rel="stylesheet" href="bashu.css?v=1228city2" />
-    <link rel="stylesheet" href="showcase.css?v=1228city2" />
+    <link rel="stylesheet" href="showcase.css?v=1228moves1" />
     <link rel="stylesheet" href="journey.css?v=1228city2" />
-    <script src="main.js?v=1228city2" defer></script>
-    <script src="showcase.js?v=1228city2" defer></script>
     <script src="assets/bashu/pairs.js?v=1228city2" defer></script>
+    <script src="assets/tea/pairs.js?v=1228moves1" defer></script>
+    <script src="main.js?v=1228moves1" defer></script>
+    <script src="showcase.js?v=1228city2" defer></script>
     <script src="bashu.js?v=1228city2" defer></script>
   </head>
   <body>
@@ -232,7 +233,7 @@
                 <p>凤爪拎起肠粉，抖开一把折扇。刚从粉褶里钻出来，醒狮王又扑了过来！躲开落脚，趁它嚼菜时贴上金鼻尖，就有三秒空当反打。</p>
                 <div class="city-actions">
                   <button type="button" class="pill yellow" data-movie="nose">试试贴鼻尖<svg class="icon"><use href="#i-play" /></svg></button>
-                  <a href="#bashu">下一站，成都<svg class="icon"><use href="#i-arrow" /></svg></a>
+                  <a href="#combos/tea/pair-06">看点心合招<svg class="icon"><use href="#i-arrow" /></svg></a>
                 </div>
               </div>
               <button type="button" class="spotlight" data-movie="tea" aria-label="播放广州广府茶楼实机，凤爪开折扇与醒狮王">
@@ -357,39 +358,39 @@
           <div class="section-title">
             <h2 id="combos-title">怪物<em>联动</em></h2>
           </div>
-          <p class="intro">同一颗鸡蛋，生菜拿来抛，培根骑着跑。<span>等它们凑齐了，你再反过来借力打怪。</span> <a class="night-cross" href="#bashu-pairs">看夜市合招<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
-          <div class="combo-groups" role="group" aria-label="选择联动类型"></div>
+          <p class="intro"><strong id="combo-count">三城 53 段实机</strong><span>培根骑蛋，凤爪拿肠粉开扇。辣椒遇上牛油呢？</span></p>
+          <div class="combo-groups" role="group" aria-label="选择关卡"></div>
           <div class="matchup">
-            <div class="combo-select" role="group" aria-label="选择招式"></div>
-            <div class="combo-screen">
-              <video
-                id="combo-player"
-                muted
-                loop
-                playsinline
-                controls
-                preload="none"
-                poster="assets/video/ride.jpg?v=1228city2"
-                aria-label="培根骑蛋实机片段"
-                aria-describedby="combo-note"
-              ></video>
-            </div>
-            <div class="combo-guide">
-              <div id="combo-note" aria-live="polite" aria-atomic="true">
-                <p><b>出招</b><span></span></p>
-                <p><b>拆招</b><span></span></p>
+            <div class="combo-stage">
+              <div class="combo-screen">
+                <video
+                  id="combo-player"
+                  muted
+                  loop
+                  playsinline
+                  controls
+                  preload="none"
+                  poster="assets/bashu/covers/pair-03.webp?v=1228city2"
+                  aria-label="火烧连营实机片段"
+                  aria-describedby="combo-note"
+                ></video>
               </div>
               <div class="combo-pager">
+                <h3 id="combo-name"></h3>
                 <button class="circle" type="button" data-turn="-1" aria-label="上一招">
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </button>
-                <strong></strong>
-                <span></span>
+                <span id="combo-index"></span>
                 <button class="circle yellow" type="button" data-turn="1" aria-label="下一招">
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </button>
               </div>
+              <div id="combo-note" aria-live="polite" aria-atomic="true">
+                <p><b>出招</b><span></span></p>
+                <p><b>拆招</b><span></span></p>
+              </div>
             </div>
+            <div class="combo-select" id="combo-moves" role="group" aria-label="选择招式"></div>
           </div>
           <p class="practice-note">四位大厨都能打翻热汤锅和辣椒油。<span>小心，沾油的怪会先追着你疯跑三秒，才掉血！</span></p>
         </div>

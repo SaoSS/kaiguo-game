@@ -74,7 +74,7 @@ function notify(text) {
 // Reuse the same player and the visitor's sound preference throughout the guide.
 function updateMusicTrack() {
   const active = links[currentSection]?.hash;
-  const city = active === '#cities' ? find('#cities').dataset.city : '';
+  const city = active === '#cities' || active === '#combos' ? find(active).dataset.city : '';
   const night = active === '#bashu-guide' || city === 'bashu';
   const boss = night && find('.night-desk').dataset.page === 'frog';
   const src = night ? (boss ? 'assets/bashu/changing-faces.m4a' : 'assets/bashu/street.m4a') : city === 'tea' ? 'assets/tea.m4a' : 'assets/wok-hop.m4a';
@@ -452,194 +452,264 @@ showMeals();
 const monsterNames = {
   egg: '刹不住的滚蛋', lettuce: '接盘生菜', bacon: '松紧带培根', tomato: '爆浆番茄', toast: '吐司双胞胎',
   mushroom: '蹦床菇', burger_tower: '翻面汉堡塔', glutton_chick: '暴食黑粉小鸡',
+  har: '虾饺', mai: '烧卖', claw: '凤爪', roll: '肠粉', lava: '流沙包', tart: '蛋挞',
+  chili: '朝天椒', tofu: '嫩豆腐', pepper: '藤椒串', tallow: '牛油块', garlic: '蒜苗', belly: '五花肉',
 };
 
 // The order here is also the reading order for the previous/next controls.
-const comboGroups = [
+const streetMoves = [
   {
-    title: '食材搭档',
-    moves: [
-      {
-        key: 'ride', name: '培根骑蛋', cast: ['bacon', 'egg'],
-        attack: '培根跳上鸡蛋，追击速度提高 48%。这时被培根撞上就会掉血。',
-        counter: '瞄准脚下的蛋。打碎坐骑，培根会摔下来，晕上 0.9 秒。',
-      },
-      {
-        key: 'toss', name: '生菜抛蛋', cast: ['lettuce', 'egg'],
-        attack: '生菜举起鸡蛋，红圈跟着你移动。蛋一脱手，落点就固定了。',
-        counter: '举蛋时打晕生菜，或者等红圈停住再横移。蛋已经飞出去，打倒生菜也拦不住它。',
-      },
-      {
-        key: 'rope', name: '双蛋跳皮筋', cast: ['egg', 'egg'],
-        attack: '两颗蛋向两侧拉开，把中间的蛋清绷成一条皮筋，迎面扫过来。',
-        counter: '对准两颗蛋的中间冲刺，剪断蛋清。两颗蛋会向两侧弹开，顺路撞晕追兵。',
-      },
-      {
-        key: 'sling', name: '培根弹弓', cast: ['bacon', 'lettuce'],
-        attack: '培根把自己拉成弹弓，兜住一颗生菜，沿红色直道发射。',
-        counter: '从红道侧面走出去。来得及绕到培根背后，还能踩金圈，把生菜反向射出去。',
-      },
-    ],
+    key: 'ride', name: '培根骑蛋', cast: ['bacon', 'egg'],
+    attack: '培根往鸡蛋背上一跳，追得快了近一半。你刚甩开它，回头又撞个满怀。',
+    counter: '瞄准底下那颗蛋。坐骑一碎，培根就会摔晕，正好回头反打。',
   },
   {
-    title: '接力变招',
-    moves: [
-      {
-        key: 'swap', name: '骑蛋转弹弓', cast: ['bacon', 'egg', 'lettuce'],
-        attack: '骑蛋的培根追到生菜身边，会跳下坐骑，抓起生菜架弹弓。鸡蛋也会继续追你。',
-        counter: '别跟着鸡蛋跑。盯住停下来的培根，横移让开它新画出的红道。',
-      },
-      {
-        key: 'relay', name: '滚蛋接抛', cast: ['egg', 'lettuce'],
-        attack: '冲锋的鸡蛋被空手的生菜接住，直线冲撞当场变成瞄准你的抛投。',
-        counter: '躲开第一条红道后，留意脚下新出现的红圈。等生菜出手，再移出落点。',
-      },
-      {
-        key: 'rebound', name: '培根弹蛋', cast: ['egg', 'bacon'],
-        attack: '滚蛋撞上正在横扫或拉弹弓的培根，会原路弹回去。红道变金，鸡蛋只撞怪。',
-        counter: '让培根挡在你和滚蛋之间，再从侧面撤出横扫范围。把回弹路线留给追兵。',
-      },
-      {
-        key: 'counter', name: '反向弹弓', cast: ['bacon', 'lettuce'],
-        attack: '培根拉弓时，背后会亮起一个金圈。踩进去，发射方向就会反转。',
-        counter: '先把追兵引到培根背后，再趁蓄力踩圈。生菜就会沿金色弹道撞倒它们。',
-      },
-    ],
+    key: 'toss', name: '生菜抛蛋', cast: ['lettuce', 'egg'],
+    attack: '生菜举起鸡蛋，红圈跟着你移动。蛋一脱手，落点就固定了。',
+    counter: '举蛋时打晕生菜，或者等红圈停住再横移。蛋已经飞出去，打倒生菜也拦不住它。',
   },
   {
-    title: '借怪反击',
-    moves: [
-      {
-        key: 'tomato', name: '番茄打滑', cast: ['tomato', 'lettuce'],
-        attack: '爆浆番茄倒下时留下一摊持续 6 秒的酱汁。踩进去的食材会打滑，撞上同伴。',
-        counter: '带上豪华培根堡，留一格餐盒。让两种不同的食材相撞，第三种在碰撞点 1.9 米内，就能凑成汉堡。',
-      },
-      {
-        key: 'spring', name: '蹦床菇弹射', cast: ['mushroom', 'egg'],
-        attack: '鸡蛋、生菜或培根踩上蹦床菇，会顺着原来的方向弹出去。金色落点只砸怪。',
-        counter: '把蹦床菇留在追兵前面，让后排飞起来砸前排。厨师自己踩上去不会被弹走。',
-      },
-      {
-        key: 'press', name: '吐司夹菜', cast: ['toast', 'lettuce', 'egg'],
-        attack: '吐司双胞胎在你脚下印出黄油方框。合拢时，框里的食材怪能被夹成你带的菜。',
-        counter: '带上滑蛋三明治菜谱，餐盒留一格。引生菜和鸡蛋进框，听到“叮”就从短边闪出去。',
-      },
-      {
-        key: 'decoy', name: '吐司替身', cast: ['toast', 'bacon'],
-        attack: '没来得及躲开？被吐司夹伤后，两片面包会暂时裹在你身上。',
-        counter: '两秒内冲刺脱壳，替身能留四秒。用它骗走一次培根横扫、鸡蛋冲锋或生菜拍击。',
-      },
-    ],
+    key: 'rope', name: '双蛋跳皮筋', cast: ['egg', 'egg'],
+    attack: '两颗蛋向两侧拉开，把中间的蛋清绷成一条皮筋，迎面扫过来。',
+    counter: '对准两颗蛋的中间冲刺，剪断蛋清。两颗蛋会向两侧弹开，顺路撞晕追兵。',
   },
   {
-    title: '强敌拆招',
-    moves: [
-      {
-        key: 'sweep', name: '培根横扫', cast: ['bacon'],
-        attack: '没搭档的培根也能横扫。它会先撑开身体，再沿着整条红道冲过来。',
-        counter: '顺着两侧的箭头横移。让培根扑空，它会摔晕 0.85 秒，正好回身反打。',
-      },
-      {
-        key: 'cap', name: '菇帽弹撞', cast: ['mushroom'],
-        attack: '靠太近，蹦床菇会压低菇帽，蓄力 0.7 秒后猛地弹起，震伤圈内的厨师。',
-        counter: '菇帽压扁就离开红圈。让追兵踩上去触发弹射，也能打断这次弹撞。',
-      },
-      {
-        key: 'wheel', name: '汉堡滚轮', cast: ['burger_tower'],
-        attack: '离翻面汉堡塔较远时，它会侧着身子滚过来，连挡路的小怪也一起碾倒。',
-        counter: '横移躲开，等它滚完眩晕。也可以在这一招里打掉它 10% 的最大生命，提前打断。',
-      },
-      {
-        key: 'tower', name: '汉堡塔反拍', cast: ['burger_tower'],
-        attack: '汉堡塔近身连拍两次。第一拍落地后，旁边会短暂亮起一个金圈。',
-        counter: '踩金圈让第二拍砸回去，打掉塔 22% 的最大生命。带上豪华培根堡菜谱，餐盒有空且借怪做菜冷却结束，还能拿到成品。',
-      },
-      {
-        key: 'spit', name: '小鸡吐怪炮', cast: ['glutton_chick', 'lettuce'],
-        attack: '巨蛋里孵出的小鸡会把吞下的怪吐向你前方。鸡蛋飞得快，生菜范围大，培根砸得重。',
-        counter: '蓄力时打晕小鸡，或等怪飞出再变向。吐出的怪可以在半空击落，落地后会继续追你。',
-      },
-    ],
+    key: 'sling', name: '培根弹弓', cast: ['bacon', 'lettuce'],
+    attack: '培根把自己拉成弹弓，兜住一颗生菜，沿红色直道发射。',
+    counter: '从红道侧面走出去。来得及绕到培根背后，还能踩金圈，把生菜反向射出去。',
+  },
+  {
+    key: 'swap', name: '骑蛋转弹弓', cast: ['bacon', 'egg', 'lettuce'],
+    attack: '骑蛋的培根追到生菜身边，会跳下坐骑，抓起生菜架弹弓。鸡蛋也会继续追你。',
+    counter: '别跟着鸡蛋跑。盯住停下来的培根，横移让开它新画出的红道。',
+  },
+  {
+    key: 'relay', name: '滚蛋接抛', cast: ['egg', 'lettuce'],
+    attack: '冲锋的鸡蛋被空手的生菜接住，直线冲撞当场变成瞄准你的抛投。',
+    counter: '躲开第一条红道后，留意脚下新出现的红圈。等生菜出手，再移出落点。',
+  },
+  {
+    key: 'rebound', name: '培根弹蛋', cast: ['egg', 'bacon'],
+    attack: '滚蛋撞上正在横扫或拉弹弓的培根，会原路弹回去。红道变金，鸡蛋只撞怪。',
+    counter: '让培根挡在你和滚蛋之间，再从侧面撤出横扫范围。把回弹路线留给追兵。',
+  },
+  {
+    key: 'counter', name: '反向弹弓', cast: ['bacon', 'lettuce'],
+    attack: '培根拉弓时，背后会亮起一个金圈。踩进去，发射方向就会反转。',
+    counter: '先把追兵引到培根背后，再趁蓄力踩圈。生菜就会沿金色弹道撞倒它们。',
+  },
+  {
+    key: 'tomato', name: '番茄打滑', cast: ['tomato', 'lettuce'],
+    attack: '爆浆番茄倒下时留下一摊持续 6 秒的酱汁。踩进去的食材会打滑，撞上同伴。',
+    counter: '带上豪华培根堡，留一格餐盒。让两种不同的食材相撞，第三种在碰撞点 1.9 米内，就能凑成汉堡。',
+  },
+  {
+    key: 'spring', name: '蹦床菇弹射', cast: ['mushroom', 'egg'],
+    attack: '鸡蛋、生菜或培根踩上蹦床菇，会顺着原来的方向弹出去。金色落点只砸怪。',
+    counter: '把蹦床菇留在追兵前面，让后排飞起来砸前排。厨师自己踩上去不会被弹走。',
+  },
+  {
+    key: 'press', name: '吐司夹菜', cast: ['toast', 'lettuce', 'egg'],
+    attack: '吐司双胞胎在你脚下印出黄油方框。合拢时，框里的食材怪能被夹成你带的菜。',
+    counter: '带上滑蛋三明治菜谱，餐盒留一格。引生菜和鸡蛋进框，听到“叮”就从短边闪出去。',
+  },
+  {
+    key: 'decoy', name: '吐司替身', cast: ['toast', 'bacon'],
+    attack: '没来得及躲开？被吐司夹伤后，两片面包会暂时裹在你身上。',
+    counter: '两秒内冲刺脱壳，替身能留四秒。用它骗走一次培根横扫、鸡蛋冲锋或生菜拍击。',
+  },
+  {
+    key: 'sweep', name: '培根横扫', cast: ['bacon'],
+    attack: '没搭档的培根也能横扫。它会先撑开身体，再沿着整条红道冲过来。',
+    counter: '顺着两侧的箭头横移。让培根扑空，它会摔晕 0.85 秒，正好回身反打。',
+  },
+  {
+    key: 'cap', name: '菇帽弹撞', cast: ['mushroom'],
+    attack: '靠太近，蹦床菇会压低菇帽，蓄力 0.7 秒后猛地弹起，震伤圈内的厨师。',
+    counter: '菇帽压扁就离开红圈。让追兵踩上去触发弹射，也能打断这次弹撞。',
+  },
+  {
+    key: 'wheel', name: '汉堡滚轮', cast: ['burger_tower'],
+    attack: '离翻面汉堡塔较远时，它会侧着身子滚过来，连挡路的小怪也一起碾倒。',
+    counter: '横移躲开，等它滚完眩晕。也可以在这一招里打掉它 10% 的最大生命，提前打断。',
+  },
+  {
+    key: 'tower', name: '汉堡塔反拍', cast: ['burger_tower'],
+    attack: '汉堡塔近身连拍两次。第一拍落地后，旁边会短暂亮起一个金圈。',
+    counter: '踩金圈让第二拍砸回去，打掉塔 22% 的最大生命。带上豪华培根堡菜谱，餐盒有空且借怪做菜冷却结束，还能拿到成品。',
+  },
+  {
+    key: 'spit', name: '小鸡吐怪炮', cast: ['glutton_chick', 'lettuce'],
+    attack: '巨蛋里孵出的小鸡会把吞下的怪吐向你前方。鸡蛋飞得快，生菜范围大，培根砸得重。',
+    counter: '蓄力时打晕小鸡，或等怪飞出再变向。吐出的怪可以在半空击落，落地后会继续追你。',
   },
 ];
-const comboList = comboGroups.flatMap((group) => group.moves);
+
+// Pair IDs stay tied to the source footage, even when we put a featured move first.
+function pairMoves(pairs, featured, preview) {
+  const moves = pairs.map(([a, b, name, attack, counter], i) => ({
+    key: 'pair-' + String(i + 1).padStart(2, '0'), cast: [a, b], name, attack, counter,
+  }));
+  const [first] = moves.splice(featured - 1, 1);
+  moves.unshift({ ...first, ...preview });
+  return moves;
+}
+const comboCities = [
+  { key: 'street', city: '第一关 · 杭州', name: '汉堡街', moves: streetMoves },
+  { key: 'tea', city: '第二关 · 广州', name: '广府茶楼', moves: pairMoves(teaPairs, 6) },
+  {
+    key: 'bashu', city: '第三关 · 成都', name: '巴蜀夜市',
+    // The night-market guide keeps the exact timings. Lead here with what the player sees.
+    moves: pairMoves(bashuPairs, 3, {
+      attack: '牛油抄近路堵你，朝天椒从背后一喷。牛油越跑越快，沿路的油印也跟着烧了起来。',
+      counter: '看见橙线就打断它们。来不及了？趁火还没追上，横穿油路，别顺着跑。',
+    }),
+  },
+];
+const comboSection = find('#combos');
 const groupBar = find('.combo-groups');
 const moveBar = find('.combo-select');
 const comboPager = find('.combo-pager');
-let currentMove = comboList[0];
+let comboCity, currentMove;
+let comboVisible = false;
+let comboPaused = reducedMotion.matches || navigator.connection?.saveData;
 
-function selectMove(move) {
-  currentMove = move;
-  const group = comboGroups.find((item) => item.moves.includes(move));
-  moveBar.classList.toggle('five', group.moves.length === 5);
-  all('button', groupBar).forEach((button, i) =>
-    button.setAttribute('aria-pressed', String(comboGroups[i] === group)),
-  );
-  all('button', moveBar).forEach((button, i) => {
-    button.hidden = !group.moves.includes(comboList[i]);
-    button.setAttribute('aria-pressed', String(comboList[i] === move));
-  });
-  find('#combo-note p:first-child span').textContent = move.attack;
-  find('#combo-note p:last-child span').textContent = move.counter;
-  find('strong', comboPager).textContent = move.name;
-  find('span', comboPager).textContent = String(comboList.indexOf(move) + 1).padStart(2, '0') + ' / ' + comboList.length;
-  comboPlayer.setAttribute('aria-label', move.name + '实机片段');
-  comboPlayer.poster = mediaUrl('assets/video/' + move.key + '.jpg');
-}
-
-function playMove(move) {
-  selectMove(move);
-  comboPaused = false;
-  comboPlayer.src = mediaUrl('assets/video/' + move.key + '.mp4');
-  comboPlayer.play().catch(() => {});
-}
-
-for (const group of comboGroups) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = group.title;
-  button.addEventListener('click', () => playMove(group.moves[0]));
-  groupBar.append(button);
-}
-for (const move of comboList) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.dataset.combo = move.key;
-  button.title = move.cast.map((kind) => monsterNames[kind]).join(' + ');
-  button.setAttribute('aria-label', move.name);
+function comboArt(city, move) {
   const cast = document.createElement('span');
   cast.className = 'cast';
+  cast.setAttribute('aria-hidden', 'true');
+  const folder = city.key === 'street' ? 'assets/art/monsters/' : 'assets/' + city.key + '/art/';
   for (const kind of move.cast) {
     const img = document.createElement('img');
-    img.src = mediaUrl('assets/art/monsters/' + kind + '.webp');
-    img.alt = monsterNames[kind];
     img.width = img.height = 80;
     img.loading = 'lazy';
+    img.src = mediaUrl(folder + kind + '.webp');
+    img.alt = '';
     cast.append(img);
   }
+  return cast;
+}
+
+function comboMedia(video) {
+  const dir = comboCity.key === 'street' ? 'assets/video/' :
+    'assets/' + comboCity.key + (video ? '/clips/' : '/covers/');
+  const ext = video ? '.mp4' : comboCity.key === 'street' ? '.jpg' : '.webp';
+  return mediaUrl(dir + currentMove.key + ext);
+}
+
+function comboHash() {
+  return '#combos/' + comboCity.key + '/' + currentMove.key;
+}
+
+function revealComboPlayer() {
+  const bar = find('.topbar').offsetHeight;
+  const player = comboPlayer.getBoundingClientRect();
+  const groupTop = groupBar.getBoundingClientRect().top;
+  // Keep the city switcher in reach unless the viewport only fits the film.
+  const fits = player.bottom - groupTop + bar + 20 <= innerHeight;
+  if ((fits ? groupTop : player.top) >= bar && player.bottom <= innerHeight) return;
+  (fits ? groupBar : comboPlayer).scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+function renderMoves(city) {
+  comboSection.dataset.city = city.key;
+  all('button', groupBar).forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.city === city.key));
+  });
+  moveBar.setAttribute('aria-label', city.name + '，选择招式');
+  moveBar.replaceChildren(...city.moves.map((move) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.combo = move.key;
+    button.title = move.cast.map((kind) => monsterNames[kind]).join(' × ');
+    button.setAttribute('aria-controls', 'combo-player combo-note');
+    const label = document.createElement('span');
+    label.textContent = move.name;
+    button.append(comboArt(city, move), label);
+    button.addEventListener('click', () => {
+      selectMove(city, move, true);
+      revealComboPlayer();
+    });
+    return button;
+  }));
+  updateMusicTrack();
+}
+
+function selectMove(city, move, userAction = false) {
+  if (city !== comboCity) renderMoves(city);
+  const changed = city !== comboCity || move !== currentMove;
+  comboCity = city;
+  currentMove = city.selected = move;
+  all('button', moveBar).forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.combo === move.key));
+  });
+  find('#combo-name').textContent = move.name;
+  find('#combo-index').textContent = String(city.moves.indexOf(move) + 1).padStart(2, '0') + ' / ' + city.moves.length;
+  find('#combo-note p:first-child span').textContent = move.attack;
+  find('#combo-note p:last-child span').textContent = move.counter;
+  comboPlayer.setAttribute('aria-label', city.name + ' · ' + move.name + '实机片段');
+  if (changed) {
+    comboPlayer.poster = comboMedia(false);
+    if (comboPlayer.hasAttribute('src')) {
+      comboPlayer.removeAttribute('src');
+      comboPlayer.load();
+    }
+  }
+  if (userAction) {
+    comboPaused = false;
+    if (!changed && comboPlayer.readyState) comboPlayer.currentTime = 0;
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', comboHash());
+  }
+  syncCombo();
+}
+
+find('#combo-count').textContent = '三城 ' + comboCities.reduce((n, city) => n + city.moves.length, 0) + ' 段实机';
+for (const city of comboCities) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.city = city.key;
+  button.setAttribute('aria-label', city.city + ' ' + city.name + '，' + city.moves.length + ' 段实机');
+  button.setAttribute('aria-controls', 'combo-moves combo-player');
   const label = document.createElement('span');
-  label.textContent = move.name;
-  button.append(cast, label);
-  button.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>');
-  button.addEventListener('click', () => playMove(move));
-  moveBar.append(button);
+  const place = document.createElement('small');
+  place.textContent = city.city;
+  label.append(place, city.name);
+  const count = document.createElement('b');
+  count.textContent = city.moves.length + ' 段';
+  button.append(comboArt(city, city.moves[0]), label, count);
+  button.addEventListener('click', () => {
+    selectMove(city, city.selected || city.moves[0], true);
+    revealComboPlayer();
+  });
+  groupBar.append(button);
 }
 all('button', comboPager).forEach((button) => {
   button.addEventListener('click', () => {
-    const next = comboList.indexOf(currentMove) + Number(button.dataset.turn);
-    playMove(comboList[(next + comboList.length) % comboList.length]);
+    const moves = comboCity.moves;
+    const next = moves.indexOf(currentMove) + Number(button.dataset.turn);
+    selectMove(comboCity, moves[(next + moves.length) % moves.length], true);
+    if (comboPlayer.getBoundingClientRect().top < find('.topbar').offsetHeight) revealComboPlayer();
   });
 });
-selectMove(currentMove);
 
-let comboVisible = false;
-let comboPaused = reducedMotion.matches || navigator.connection?.saveData;
+function followComboLink() {
+  const [root, cityKey, moveKey] = location.hash.split('/');
+  const direct = root === '#combos' && cityKey;
+  const stop = comboCities.find((c) => '#' + c.key === root);
+  if (!direct && !stop && comboCity) return;
+  const city = stop || comboCities.find((c) => c.key === (direct ? cityKey : route.dataset.city)) || comboCities[2];
+  const move = direct ? city.moves.find((m) => m.key === moveKey) : city.selected;
+  selectMove(city, move || city.moves[0]);
+  if (direct) comboSection.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+followComboLink();
+window.addEventListener('hashchange', followComboLink);
 function syncCombo() {
   if (!comboVisible || document.hidden || find('dialog[open]')) {
     comboPlayer.pause();
     return;
   }
-  if (!comboPlayer.hasAttribute('src')) comboPlayer.src = mediaUrl('assets/video/' + currentMove.key + '.mp4');
+  if (!comboPlayer.hasAttribute('src')) comboPlayer.src = comboMedia(true);
   if (!comboPaused) comboPlayer.play().catch(() => {});
 }
 const comboObserver = new IntersectionObserver(
@@ -718,6 +788,7 @@ function shareUrl() {
   const keepDetail = (active === '#bashu-guide' && url.hash.startsWith('#bashu-')) ||
     (active === '#footage' && ['#rivals', '#restaurant'].includes(url.hash));
   if (active === '#cities') url.hash = route.dataset.city;
+  else if (active === '#combos') url.hash = comboHash();
   else if (!keepDetail) url.hash = active === '#home' ? '' : active;
   return url.href;
 }
