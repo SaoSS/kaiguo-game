@@ -91,8 +91,8 @@
   });
   const clipNotes = {
     rivals: '首败解锁嘲讽徽章。下一局战斗满 60 秒，宿敌跨关偷袭，片中略去等待时间。',
-    restaurant: '从招牌菜觉醒、特训到经营手账和徽章墙。',
-    gameplay: '当前开发版实机剪辑。含布置怪群、练习场与慢放，略去宿敌出现前的等待。',
+    tea: '茶楼练习场实录。看凤爪抖开肠粉，再看醒狮撞柱与金鼻尖反击。',
+    gameplay: '从杭州追到广州、成都。实机剪辑包含练习场、成型配装和为展示招式布置的怪群。',
     relay: '图鉴练习。冲锋的鸡蛋被生菜接住，直线冲撞变成了抛投。',
     crossfire: '图鉴练习。红线锁定后，往两条火线的交点外侧走。',
     mapo: '图鉴练习。嫩豆腐、朝天椒和藤椒串聚到一起，变成挥着双拳的麻婆豆腐。',
@@ -100,8 +100,8 @@
     swallow: '图鉴练习。趁舌头还没卷到目标，打掉它看中的食材。',
     procession: '图鉴练习。折扇落下时看脸谱，判断蛙三爷的下一招。',
     press: '图鉴练习。生菜和鸡蛋被夹住时，留意右下角的餐盒。',
-    gold: '图鉴练习。吞过豆腐、牛油和朝天椒，蛙三爷就能亲自使出这套连招。',
-    gong: '图鉴练习。舌头撞锣后，首领体力从 17,800 降到 17,088。',
+    nose: '先看醒狮王喷出两口，再看厨师趁它咀嚼，贴近金鼻尖打断出招。',
+    gong: '练习场实机。舌头撞锣，蛙三爷损失 4% 最大体力，再露出 3 秒破绽。',
   };
   all('[data-film]').forEach((link) => link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !movie.showModal) return;
@@ -146,7 +146,7 @@
     for (const top of [true, false]) {
       const face = document.createElement('span');
       const image = new Image(50, 50);
-      image.src = '../assets/bashu/art/' + key + '.webp?v=1223r1';
+      image.src = '../assets/bashu/art/' + key + '.webp?v=1228city2';
       image.alt = '';
       face.className = 'food';
       face.setAttribute('aria-hidden','true');
@@ -200,8 +200,8 @@
     $('#full-pair').href = '../#bashu-pairs/' + key;
     pairVideo.setAttribute('aria-label', name + '实机');
     poster.setAttribute('aria-label', '播放' + name);
-    poster.href = '../assets/bashu/clips/' + key + '.mp4?v=1223r1';
-    $('img',poster).src = '../assets/bashu/covers/' + key + '.webp?v=1223r1';
+    poster.href = '../assets/bashu/clips/' + key + '.mp4?v=1228city2';
+    $('img',poster).src = '../assets/bashu/covers/' + key + '.webp?v=1228city2';
     if (play) {
       const rect = preview.getBoundingClientRect();
       if (rect.top < headline.offsetHeight - 20 || rect.top + $('.media').offsetHeight > innerHeight) {

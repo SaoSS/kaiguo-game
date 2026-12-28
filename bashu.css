@@ -20,156 +20,8 @@
   box-shadow: 1px 2px var(--ink);
   padding: 0.28em 0.62em 0.38em;
 }
-.night-route {
-  border-top: 2px dashed #daaa69;
-  padding-top: 26px;
-  margin-top: 26px;
-}
-.night-route h3 a { color: var(--ink); }
-.night-route b { background: #ff9c50; }
-.night-route li:last-child b { background: #b92619; color: white; }
-.night-bonus {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.65em;
-  width: fit-content;
-  max-width: 100%;
-  margin: 38px auto 0;
-  background: #b32b19;
-  color: var(--milk);
-  padding: 0.65em 1.3em 0.75em 4.2em;
-  border-radius: 0.85em;
-  border: 3px solid var(--ink);
-  box-shadow: 2px 4px var(--ink), inset 0 -4px #82170f;
-  font-size: clamp(16px, 1.55vw, 24px);
-  transform: rotate(-1.5deg);
-}
-.night-bonus img {
-  width: 3.7em;
-  height: auto;
-  position: absolute;
-  left: 0;
-  transform: rotate(-12deg);
-}
-.night-bonus span + span { color: var(--butter); }
-.night-bonus .icon { width: 0.96em; }
-.reel-picker { flex-wrap: wrap; }
-
-/* 川戏台口 */
-.night {
-  --theatre:
-    radial-gradient(#ffcb7921 1.3px, transparent 1.55px) 0 0 / 10px 10px,
-    linear-gradient(100deg, #7e1423, #b41d21 38%, #811222 78%, #5e1323);
-  background: var(--theatre);
-}
-.night::before {
-  clip-path: url(#rip);
-  background: var(--theatre);
-}
 .night-anchor { position: absolute; inset: 0 auto auto 0; }
-.night-marquee {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: var(--milk);
-  padding: clamp(30px, 3vw, 54px) 0 clamp(50px, 5vw, 90px);
-}
-.night-marquee::after {
-  content: '';
-  position: absolute;
-  height: 32px;
-  width: 100%;
-  left: 0;
-  bottom: -1px;
-  background: var(--paper);
-  clip-path: url(#rip);
-}
-.night-stage {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  align-items: center;
-  gap: 5%;
-}
-.night-bill {
-  display: grid;
-  grid-template-columns: 58% 42%;
-  align-items: center;
-  container-type: inline-size;
-  position: relative;
-  isolation: isolate;
-  font-size: clamp(16px, 1.33vw, 20px);
-}
-.night-heading {
-  grid-area: 1 / 1;
-  min-width: 0;
-  position: relative;
-  transform: rotate(-4deg);
-}
-.night-heading .eyebrow {
-  font-size: 0.96em;
-  color: var(--butter);
-  padding: 0.46em 1.66em;
-  transform: skewX(-7deg);
-}
-.night-heading h2 {
-  font-size: clamp(36px, 4.9vw, 70px);
-  font-size: 13.1cqi;
-  line-height: 1.26;
-  letter-spacing: -0.02em;
-  transform: skew(-9deg);
-  margin: 0.08em 0 0.12em;
-  -webkit-text-stroke: 0.1em var(--ink);
-  paint-order: stroke fill;
-  text-shadow: 0.065em 0.085em var(--ink);
-  white-space: nowrap;
-}
-.night-heading em { font-style: normal; color: var(--butter); }
-.night-heading p {
-  color: #ffe07e;
-  font: 900 1.02em/1.65 var(--type);
-  font-size: clamp(12px, 4.2cqi, 20px);
-  transform: skew(-5deg);
-}
-.night-intro, .night-links { grid-column: 1 / -1; }
-.night-intro {
-  line-height: 1.82;
-  font-weight: 600;
-  text-wrap: pretty;
-  max-width: 26em;
-  margin: 0.55em 0 1.24em;
-}
-.night-star {
-  grid-area: 1 / 2;
-  width: 111%;
-  max-width: none;
-  margin: -7% 0 -3% -5%;
-  z-index: -1;
-  transform: rotate(8deg);
-  filter: drop-shadow(-2px 0 0 #ffdd77) drop-shadow(2px 0 0 #ffdd77) drop-shadow(0 4px 0 #5c140d);
-}
-.night-bill::before {
-  content: '';
-  grid-area: 1 / 2;
-  justify-self: center;
-  z-index: -2;
-  width: 85%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-conic-gradient(#ffe4863b 0 8deg, transparent 8deg 15deg), linear-gradient(#ffbe32,#f46117);
-  border: 3px solid #ffd984;
-  box-shadow: 0 0 0 5px #741d1d, 0 0 0 7px #ffc655;
-}
-.night-links {
-  display: flex;
-  gap: 0.81em;
-  color: var(--ink);
-}
-.night-links .pill { font-size: 0.92em; }
-.night-links .icon { width: 1em; }
-.night-reels { min-width: 0; }
-.night-screen,
+.night::before { clip-path: url(#rip); }
 .night-viewer {
   position: relative;
   isolation: isolate;
@@ -182,61 +34,16 @@
   border-radius: clamp(14px, 1.5vw, 26px);
   box-shadow: 3px 5px var(--ink);
 }
-.night-screen {
-  border: 4px solid #ffe6a3;
-  box-shadow: 0 0 0 3px var(--ink), 5px 9px #45121c;
-}
-.night-screen > img,
 .night-start img,
 #night-player {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.night-screen > span {
-  position: absolute;
-  left: 50%;
-  bottom: 20%;
-  display: flex;
-  align-items: center;
-  gap: 0.52em;
-  padding: 0.45em 1em 0.5em 0.62em;
-  border-radius: 3em;
-  border: 3px solid var(--ink);
-  background: var(--butter);
-  color: var(--ink);
-  box-shadow: 2px 3px var(--ink);
-  font-size: clamp(17px, 1.4vw, 23px);
-  white-space: nowrap;
-  transform: translateX(-50%) rotate(-2deg);
-}
-.night-screen .play-disc {
-  width: 1.51em;
-  height: 1.51em;
-  color: white;
-  background: #db311b;
-}
-.night-extras {
-  display: flex;
-  justify-content: space-evenly;
-  margin-top: 1.2em;
-  font-size: clamp(15px, 1.14vw, 19px);
-}
-.night-extras button {
-  display: flex;
-  gap: 0.38em;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-  padding-block: 0.5em;
-}
-.night-extras button + button { border-left: 1px dashed #ffdd9994; }
-.night-extras .icon { width: 0.85em; color: #ffdf52; }
-
 /* 夜市图鉴 */
 .night-paper { padding: clamp(18px, 2vw, 34px) 0 clamp(110px, 10vw, 175px); }
 .night-guide { position: relative; padding-block: 1.1em 0; }
-.night-guide .section-title { font-size: clamp(38px, 3.35vw, 56px); }
+
 .night-tabs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -275,6 +82,7 @@
   box-shadow: 1px 3px var(--ink), inset 0 -4px #ac2118;
 }
 .night-desk {
+  overflow-anchor: none;
   display: grid;
   grid-template-columns: minmax(0, 1.31fr) minmax(0, 1fr);
   gap: 32px 4.2%;
@@ -515,30 +323,18 @@
 }
 @media (hover:hover) {
   .night-tabs a:hover, #night-options button:not([aria-pressed='true']):hover,
-  .night-screen:hover, #night-slots button:hover { transform: translateY(-3px); }
+  #night-slots button:hover { transform: translateY(-3px); }
   .night-tabs a:not([aria-current]):hover, #night-options button:not([aria-pressed='true']):hover,
   #night-slots button:hover { background: #ffe885; }
-  .night-screen:hover > span { background: white; }
-  .night-reels .night-extras button:hover { color: #ffe565; }
-  .night-bonus:hover { transform: rotate(0); }
   .night-start:hover .play-disc { color: #c32b16; }
 }
 @media (min-width: 981px) and (max-width: 1200px) {
-  .night-stage { gap: 4%; }
-  .night-links .pill { padding: 0 1em; }
-  .night-reels .night-extras button { font-size: 14px; }
   .night-desk { grid-template-columns: 1.14fr 1fr; gap: 3.4%; }
   .night-tabs img { width: 2.1em; height: 2.1em; }
   #night-options button { gap: 0.35em; padding-inline: 0.4em; }
   .night-icons img { width: 2.14em; height: 2.14em; }
 }
 @media (max-width: 980px) {
-  .night-stage { gap: 4%; grid-template-columns: 0.95fr 1.05fr; }
-  .night-heading .eyebrow { font-size: 14px; }
-  .night-links { gap: 8px; }
-  .night-links .pill { padding-inline: 0.7em; gap: 0.3em; font-size: 14px; }
-  .night-intro { line-height: 1.65; font-size: 15px; }
-  .night-extras { font-size: 13px; }
   .night-tabs { gap: 9px; }
   .night-tabs a { min-height: 48px; font-size: 15px; border-radius: 11px; }
   .night-tabs img { width: 1.8em; height: 1.8em; }
@@ -552,31 +348,11 @@
 }
 @media (max-width: 800px) {
   .night-tabs a { font-size: 14px; }
-  .night-links .pill { font-size: 13px; }
-  .night-extras { font-size: 12px; }
 }
 @media (max-width: 720px) {
   .night-link > span { font-size: 11px; padding: 3px 6px; }
   .hero-actions .night-link { gap: 0.16em; padding-inline: 0.38em; }
-  .night-route { margin-top: 22px; padding-top: 20px; }
-  .night-route h3 { display: flex; justify-content: center; align-items: center; }
-  .night-bonus { font-size: clamp(14px, 4vw, 18px); padding-right: 0.9em; gap: 0.45em; }
-  .night-bonus span { white-space: nowrap; }
-  .night-bonus img { left: 0.2em; }
   .reel-picker button { padding-inline: 2.2vw; }
-  .night-marquee { padding: 21px 0 43px; }
-  .night-stage {
-    width: min(88%, 510px);
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .night-bill { padding: 0; }
-  .night-heading .eyebrow { font-size: clamp(13px, 3.8vw, 18px); }
-  .night-intro { font-size: 15px; margin: 0.65em 0 1.12em; max-width: none; }
-  .night-links { gap: 12px; }
-  .night-links .pill { font-size: clamp(14px, 3.68vw, 16px); padding-inline: 0.9em; flex: 1; }
-  .night-extras { font-size: min(3.5vw, 16px); margin-top: 0.95em; }
-  .night-screen > span { font-size: 15px; border-width: 2px; }
   .night-guide { width: min(91%, 540px); padding-top: 11px; }
   .night-guide .section-title { font-size: clamp(33px, 8.4vw, 42px); }
   .night-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px 8px; margin: 24px 0 22px; }
@@ -611,14 +387,10 @@
   .night-footnote { font-size: 13px; }
 }
 @media (max-width: 378px) {
-  .night-links { gap: 6px; }
-  .night-links .pill { font-size: 13px; padding-inline: 0.5em; }
   .night-tabs img { width: 1.6em; height: 1.6em; }
   .night-tabs a { font-size: 13px; }
   .night-lesson { font-size: 14px; }
   [data-page='pairs'] .night-icons img { width: 1.85em; height: 1.85em; }
-  .night-bonus { margin-top: 23px; padding-left: 3.6em; }
-  .night-bonus img { width: 3.2em; }
 }
 
 .night-cross {

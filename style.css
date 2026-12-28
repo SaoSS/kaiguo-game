@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Noto SC Heavy';
-  src: url('assets/fonts/heavy.woff2?v=1223r1') format('woff2');
+  src: url('assets/fonts/heavy.woff2?v=1228city2') format('woff2');
   font-weight: 900;
   font-display: swap;
 }
@@ -124,6 +124,10 @@ button[hidden],
   top: 0;
   z-index: 15;
   background: #fff9e9;
+}
+/* The sticky controls already sit inside the space reserved by scroll-padding. */
+.topbar :is(a, button) {
+  scroll-margin-top: calc(-1 * var(--bar));
 }
 .nav-wrap {
   width: min(91.5%, 1580px);
@@ -1047,6 +1051,155 @@ h1 img {
   padding: 10px 26px;
   transform: rotate(-4deg) skew(-8deg);
 }
+/* Developer's note and the first food-monster concept sheet. */
+.story {
+  position: relative;
+  padding: clamp(30px, 3.4vw, 62px) 0 clamp(90px, 8vw, 150px);
+  background: radial-gradient(#d5952930 1px, transparent 1.3px) 0 0 / 9px 9px, #ffe487;
+  scroll-margin-top: clamp(32px, 3vw, 60px);
+}
+.story::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: clamp(50px, 6vw, 112px);
+  clip-path: url(#rip);
+  background: inherit;
+  background-position: left bottom;
+}
+.story .section-title h2::after {
+  filter: brightness(0) invert(1);
+  opacity: .85;
+}
+.story-spread {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  gap: 6%;
+  align-items: center;
+  margin: clamp(36px, 3.75vw, 62px) auto;
+}
+.story-photo {
+  position: relative;
+  margin: 0;
+  transform: rotate(-3deg);
+  background: var(--milk);
+  padding: 3%;
+  border: 2px solid var(--ink);
+  box-shadow: 5px 7px 0 var(--ink);
+}
+.story-photo::before {
+  content: '';
+  position: absolute;
+  inset: -4% 35% auto;
+  height: 9%;
+  background: repeating-linear-gradient(120deg, #ffffff35 0 6px, transparent 6px 13px), #ff9f37dc;
+  transform: rotate(7deg);
+  clip-path: polygon(0 0, 100% 0, 98% 23%, 100% 46%, 98% 72%, 100% 100%, 0 100%, 2% 70%, 0 50%, 2% 27%);
+}
+.story-photo img {
+  width: 100%;
+}
+.story-photo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3% 1% 0;
+  font: 900 clamp(15px, 1.3vw, 21px)/1.4 var(--type);
+}
+.story-photo .pill {
+  background: #ce2e1b;
+  font-size: .83em;
+  min-height: 42px;
+  padding-inline: .95em;
+  gap: .35em;
+}
+.story-photo .pill:hover {
+  background: #b92715;
+}
+.story-photo .icon {
+  width: 1em;
+}
+.story p {
+  font-size: clamp(16px, 1.21vw, 19px);
+  line-height: 1.82;
+  text-wrap: pretty;
+}
+.story p + p {
+  margin-top: .7em;
+}
+.story strong {
+  color: #a52612;
+  font-weight: 800;
+}
+.story-idea {
+  background: var(--milk);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  padding: clamp(22px, 2.4vw, 40px) 4%;
+  box-shadow: 4px 5px 0 var(--ink);
+}
+.story-idea h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5em;
+  margin-bottom: .6em;
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.4;
+  transform: skew(-5deg);
+}
+.story-idea small {
+  font-size: .62em;
+  padding: .12em .55em;
+  color: #ba2a13;
+  border: .14em solid currentColor;
+  border-radius: 5px;
+  transform: rotate(-5deg);
+}
+@media (max-width: 980px) {
+  .story-spread {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .story .container {
+    max-width: 680px;
+  }
+  .story-photo {
+    width: min(94%, 490px);
+    margin: auto;
+    padding: 12px;
+    transform: rotate(-2deg);
+  }
+  .story-photo figcaption {
+    font-size: clamp(14px, 3.75vw, 19px);
+  }
+}
+@media (max-width: 720px) {
+  .story .section-title {
+    font-size: min(6.5vw, 40px);
+  }
+  .story-photo {
+    padding: 9px 9px 12px;
+    box-shadow: 3px 4px 0 var(--ink);
+  }
+  .story-photo figcaption {
+    flex-wrap: wrap;
+  }
+  .story-photo .pill {
+    font-size: 13px;
+  }
+  .story-idea {
+    padding: 20px 5%;
+    border-radius: 14px;
+  }
+  .story-idea h3 {
+    font-size: clamp(17px, 4.8vw, 24px);
+  }
+  .story-idea small {
+    font-size: 13px;
+  }
+}
 footer {
   background: #281813;
   color: #fff8e5;
@@ -1939,115 +2092,6 @@ dialog[open] {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-/* First-stage route, read from top to bottom on narrow screens. */
-.stage-route {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 3%;
-  margin-top: clamp(38px, 4vw, 64px);
-  text-align: center;
-}
-.stage-route h3 {
-  font-size: clamp(23px, 2vw, 31px);
-  line-height: 1.3;
-  transform: skew(-7deg) rotate(-2deg);
-}
-.stage-route small {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 0.25em;
-  padding: 0.15em 1.1em 0.25em;
-  color: var(--butter);
-  font-size: 0.64em;
-  background: url('assets/art/brush.svg') center / 100% 100% no-repeat;
-}
-.stage-route ol {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(15px, 1.16vw, 18px);
-  font-weight: 650;
-}
-.stage-route ol::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 1.05em 12.5% auto;
-  border-top: 2px dashed #82562f;
-}
-.stage-route b {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 0.6em;
-  padding: 0.2em 0.9em;
-  background: var(--butter);
-  border: 2px solid var(--ink);
-  border-radius: 2em;
-  font: 900 1em/1.5 var(--type);
-  white-space: nowrap;
-}
-.stage-route li:last-child b {
-  background: var(--ink);
-  color: var(--butter);
-}
-.stage-route a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2em;
-  color: #b92313;
-  font-weight: 800;
-}
-.stage-route a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-}
-.practice-note kbd {
-  padding: 0.08em 0.45em;
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-  background: var(--milk);
-  box-shadow: 0 2px var(--ink);
-  color: var(--ink);
-  font: 900 0.92em/1 var(--type);
-}
-@media (max-width: 980px) {
-  .stage-route {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .stage-route small {
-    display: inline-block;
-    margin: 0 0.6em 0 0;
-    vertical-align: 0.18em;
-  }
-}
-@media (max-width: 720px) {
-  .stage-route ol {
-    grid-template-columns: 1fr;
-    justify-self: center;
-    row-gap: 12px;
-  }
-  .stage-route ol::before {
-    inset: 1em auto 1em 3.8em;
-    border-top: 0;
-    border-left: 2px dashed #82562f;
-  }
-  .stage-route li {
-    display: flex;
-    align-items: center;
-    gap: 1em;
-  }
-  .stage-route b {
-    width: 7.6em;
-    margin: 0;
-    padding-inline: 0;
   }
 }
 /* A single video player serves every move in the field guide. */

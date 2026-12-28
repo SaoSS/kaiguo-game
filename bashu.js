@@ -44,8 +44,8 @@
     ['sweep', '横扫千军', 'red', '绕着蛙三爷跑时，他会转头顺着你的跑向横扫火焰。', '留一次冲刺，迎着火线穿过去。'],
     ['skyfire', '火从天降', 'red', '蛙三爷跳向你的前路，朝地面喷火，落地时火弹向四周散开。', '先躲开落点，再从两条绿线标出的缺口穿过去。'],
     ['slam', '泰山压顶', 'black', '黑脸腾空，朝你即将跑到的位置重重坐下。', '等落点锁定再走出圈，烟尘散开时上前反击。'],
-    ['leaps', '连环蛙跳', 'black', '拉远距离时，蛙三爷一口气追跳三次，每次都重新瞄准。', '红圈定住再变向。每次只躲一圈，第三次落地后再回头。'],
-    ['tremor', '肚皮震荡', 'black', '蛙三爷用肚皮砸地，再追着你弹一下。第二次砸得更远、更宽。', '多退一步。等两次冲击都过去再靠近。'],
+    ['leaps', '连环蛙跳', 'black', '蛙三爷一口气追跳三次。普通模式沿第一跳的方向前进，遇边折返。困难模式每跳都会重新瞄准。', '红圈定住再变向。每次只躲一圈，第三次落地后再回头。'],
+    ['tremor', '肚皮震荡', 'black', '蛙三爷用肚皮连砸两下。普通模式第二下原地砸，困难模式会重新瞄准。', '多退一步。等两次冲击都过去再靠近。'],
     ['tongue', '长舌抓取', 'green', '绿脸直线甩舌，能把你卷回身边。', '把身后的铜锣和蛙三爷对齐。红线定住时横向躲开。'],
     ['swallow', '吞食强化', 'green', '吞下嫩豆腐会喷射豆腐，牛油能铺路，朝天椒让火线分叉。藤椒能附麻，蒜苗让长舌横扫，五花肉能护身。', '看清舌头瞄准了谁。趁他还没吞下去就打掉食材，能拆掉金脸连招里对应的一招。'],
     ['volley', '豆腐喷射', 'green', '蛙三爷鼓起腮帮，朝你喷三轮豆腐，每轮三块。困难模式下一轮会重新瞄准。', '每轮红线锁定后再侧移，走进弹道间的空隙。留一次冲刺躲最后一轮。'],
@@ -74,13 +74,29 @@
   }));
 
   const recipes = [
-    ['tiger-pepper', '虎皮青椒', {chili: 2}, '攻速提高 38%，持续 8 秒。', '辣椒爆竹', '扔出 6 枚追踪爆椒。'],
-    ['seared-tofu', '香煎豆腐', {tofu: 1, tallow: 1}, '获得 42 点护盾，持续 12 秒。', '焦壳豆腐', '获得 34 点护盾，并震退身边的敌人。'],
-    ['numbing-tofu', '椒麻豆腐', {pepper: 1, tofu: 1}, '9 秒内攻击附带麻痹，对精英的控制时间更短。', '麻翻豆腐', '让范围内的敌人麻痹 2 秒。'],
-    ['garlic-pork', '蒜苗炒肉', {garlic: 1, belly: 1}, '攻击范围扩大 36%，持续 10 秒。', '夺命蒜刀', '射出 8 道穿透飞刀。'],
-    ['mapo-tofu', '麻婆豆腐', {tofu: 1, chili: 1, pepper: 1}, '6 秒内，每半秒对 4.8 米内的敌人造成 16 伤害。', '沸腾魔锅', '留下持续 5 秒的毒雾。'],
-    ['twice-pork', '回锅肉', {belly: 1, garlic: 1, chili: 1}, '10 秒内每击有 45% 概率追加 70% 威力的一斩。', '回魂肉', '把怪聚在一起，再引发第二次爆炸。'],
-  ].map(([key, name, req, effect, darkName, darkEffect]) => ({key, name, req, effect, darkName, darkEffect}));
+    ['tiger-pepper', '虎皮青椒', {chili: 2}, '攻速提高 38%，持续 8 秒。'],
+    ['seared-tofu', '香煎豆腐', {tofu: 1, tallow: 1}, '获得 42 点护盾，持续 12 秒。先抢走嫩豆腐，蛙三爷就少了一次学会喷豆腐的机会。'],
+    ['numbing-tofu', '椒麻豆腐', {pepper: 1, tofu: 1}, '9 秒内攻击附带麻痹，对精英的控制时间更短。'],
+    ['garlic-pork', '蒜苗炒肉', {garlic: 1, belly: 1}, '攻击范围扩大 36%，持续 10 秒。'],
+    ['mapo-tofu', '麻婆豆腐', {tofu: 1, chili: 1, pepper: 1}, '6 秒内，每半秒对 4.8 米内的敌人造成 16 伤害。'],
+    ['twice-pork', '回锅肉', {belly: 1, garlic: 1, chili: 1}, '10 秒内每击有 45% 概率追加 70% 威力的一斩。'],
+  ].map(([key, name, req, effect]) => ({key, name, req, effect, icon: 'dish-' + key}));
+  const darkRecipes = [
+    ['mapo-tofu', '沸腾魔锅', '砸出一团持续 4.2 秒的毒雾，把追兵引进来。'],
+    ['tiger-pepper', '辣椒爆竹', '一次撒出 6 颗爆椒，自己加快 20% 攻速，持续 5 秒。'],
+    ['numbing-tofu', '麻翻豆腐', '落地连炸三次，每一圈都炸得更远、更疼。'],
+    ['twice-pork', '回魂肉', '把敌人吸到一起引爆，自己获得 5 秒减伤。'],
+    ['linked-skewer', '连坐串串香', '优先钉住首领或精英，串起最多 8 只怪。它们挨打时，20% 的伤害传给主目标。5 秒后拔签引爆。', {pepper: 1, belly: 1}],
+  ].map(([base, name, effect, req]) => ({
+    key: 'dark-' + base, icon: 'dark-' + base, name, effect,
+    req: req || recipes.find((dish) => dish.key === base).req,
+  }));
+  const menus = [
+    {name: '六道川菜选三道', items: recipes, defaults: [0, 1, 4],
+      tip: '点击已选菜品取下，再加一道。也可以换包子脸上场，尝尝暗黑料理。'},
+    {name: '包子脸 · 五道选三道', items: darkRecipes, defaults: [1, 2, 0],
+      tip: '带上连坐串串香，才有机会抽到「老板，继续加串！」。串上的怪倒下就有新怪补位，拔签时炸得更疼。'},
+  ];
 
   const pages = {
     food: {
@@ -103,10 +119,7 @@
       name: '九张夜市升级卡', items: cards,
       tip: '点卡看 1 级效果，数值按等级排列。想稳一点，试试金壳锅盖配盖碗解麻茶。',
     },
-    menu: {
-      name: '六道川菜选三道', items: recipes,
-      tip: '点菜看效果。先从菜单取下一道，再把想试的菜加进去。包子脸能用同样的食材做暗黑料理。',
-    },
+    menu: menus[0],
   };
 
   const guide = find('.night-guide');
@@ -122,8 +135,8 @@
   const recipe = find('.night-recipe', guide);
   const pickDish = find('#night-pick', guide);
   const darkSwitch = find('#night-dark', guide);
-  const recommended = [0, 1, 4];
-  let order = [...recommended];
+  const orders = menus.map((mode) => [...mode.defaults]);
+  let order = orders[0];
   let dark = false;
   let page;
   let current;
@@ -141,31 +154,30 @@
     img.src = art(key);
     return img;
   }
-  const recipeName = (dish) => dark ? dish.darkName : dish.name;
-  const recipeIcon = (dish) => (dark ? 'dark-' : 'dish-') + dish.key;
   const shoppingList = (req) => Object.entries(req)
     .map(([kind, qty]) => ingredients[kind] + (qty > 1 ? ' × ' + qty : '')).join('、');
 
   function showOrders() {
     const dish = current;
+    const dishes = pages.menu.items;
     const inOrder = order.includes(selected.menu);
     const full = order.length === 3;
-    find('img', recipe).src = art(recipeIcon(dish));
-    find('h4', recipe).textContent = recipeName(dish);
+    find('img', recipe).src = art(dish.icon);
+    find('h4', recipe).textContent = dish.name;
     find('.night-ingredients', recipe).textContent = shoppingList(dish.req);
-    find('.night-flavour', recipe).textContent = dark ? dish.darkEffect : dish.effect;
+    find('.night-flavour', recipe).textContent = dish.effect;
     darkSwitch.textContent = dark ? '看普通料理' : '看暗黑料理';
     darkSwitch.setAttribute('aria-pressed', String(dark));
     pickDish.disabled = !inOrder && full;
     pickDish.textContent = inOrder ? '从菜单取下' : full ? '菜单已满' : '加入菜单';
     const needs = {};
     const slots = Array.from({length: 3}, (_, i) => {
-      const picked = recipes[order[i]];
+      const picked = dishes[order[i]];
       if (!picked) return node('span', '待选', 'night-empty');
       const button = node('button');
       button.type = 'button';
-      button.append(portrait(recipeIcon(picked)), recipeName(picked), node('span', '×'));
-      button.setAttribute('aria-label', '取下' + recipeName(picked));
+      button.append(portrait(picked.icon), picked.name, node('span', '×'));
+      button.setAttribute('aria-label', '取下' + picked.name);
       button.addEventListener('click', () => {
         order.splice(i, 1);
         showOrders();
@@ -178,22 +190,30 @@
     find('#night-shopping').textContent = order.length ? '每道做一份需要' + shoppingList(needs) + '。' : '先挑一道喜欢的菜加入菜单。';
     all('button', options).forEach((item, i) => {
       item.classList.toggle('on-menu', order.includes(i));
-      item.setAttribute('aria-label', recipeName(recipes[i]) + (order.includes(i) ? '，已在菜单' : ''));
+      item.setAttribute('aria-label', dishes[i].name + (order.includes(i) ? '，已在菜单' : ''));
     });
   }
   darkSwitch.addEventListener('click', () => {
-    dark = !dark;
-    renderOptions();
-    showOrders();
+    const dishes = menus[Number(!dark)].items;
+    const equivalent = dishes.find((dish) => dish.req === current.req);
+    const next = equivalent || (dark ? recipes[1] : darkRecipes[4]);
+    showPage('menu', next.key);
+    if (menu.getBoundingClientRect().top < find('.topbar').offsetHeight) {
+      menu.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+    if (location.protocol !== 'file:') history.replaceState(null, '', '#bashu-menu/' + next.key);
   });
   pickDish.addEventListener('click', () => {
     const i = selected.menu;
-    if (order.includes(i)) order = order.filter((j) => j !== i);
+    if (order.includes(i)) order.splice(order.indexOf(i), 1);
     else if (order.length < 3) order.push(i);
     showOrders();
+    if (menu.getBoundingClientRect().top < find('.topbar').offsetHeight) {
+      menu.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
   });
   find('#night-reset').addEventListener('click', () => {
-    order = [...recommended];
+    order.splice(0, order.length, ...pages.menu.defaults);
     showOrders();
   });
 
@@ -205,9 +225,9 @@
       pick.type = 'button';
       pick.dataset.key = item.key;
       const icons = node('span', '', 'night-icons');
-      for (const key of item.icons || [recipeIcon(item)]) icons.append(portrait(key));
+      for (const key of item.icons || [item.icon]) icons.append(portrait(key));
       if (item.rarity) pick.dataset.rank = item.rarity;
-      const label = node('span', page === 'menu' ? recipeName(item) : item.name);
+      const label = node('span', item.name);
       if (item.rarity) label.append(node('small', item.rarity));
       pick.append(icons, label);
       pick.setAttribute('aria-pressed', String(i === selected[page]));
@@ -234,7 +254,7 @@
     loadClip();
   });
   function loadClip() {
-    const clip = 'assets/bashu/clips/' + current.key + '.mp4?v=1223r1';
+    const clip = 'assets/bashu/clips/' + current.key + '.mp4?v=1228city2';
     viewer.poster = find('img', cover).src;
     cover.hidden = retry.hidden = true;
     if (viewer.getAttribute('src') !== clip || viewer.error) viewer.src = clip;
@@ -273,25 +293,31 @@
     );
     viewer.setAttribute('aria-label', title + '实机演示');
     cover.setAttribute('aria-label', '播放' + title + '实机演示');
-    find('img', cover).src = 'assets/bashu/covers/' + current.key + '.webp?v=1223r1';
+    find('img', cover).src = 'assets/bashu/covers/' + current.key + '.webp?v=1228city2';
     if (play) loadClip();
     else stopClip();
   }
 
   function pickItem(i) {
+    showItem(i, true);
     const target = page === 'menu' ? menu : example;
     const box = target.getBoundingClientRect();
     const bar = find('.topbar').offsetHeight;
     if (box.top < bar - 2 || box.top > innerHeight * 0.66) {
       target.scrollIntoView({block: 'start', behavior: 'instant'});
     }
-    showItem(i, true);
     // 保留分类入口的浏览历史。连看多招后按后退仍能直接回到上一个栏目。
     if (location.protocol !== 'file:') history.replaceState(null, '', '#bashu-' + page + '/' + current.key);
   }
   function showPage(key, itemKey) {
+    const previousMenu = pages.menu;
+    if (key === 'menu' && itemKey) {
+      dark = itemKey.startsWith('dark-');
+      pages.menu = menus[Number(dark)];
+      order = orders[Number(dark)];
+    }
     const data = pages[key];
-    if (page !== key) {
+    if (page !== key || previousMenu !== pages.menu) {
       if (key === 'menu') stopClip();
       page = key;
       selected[page] ??= 0;
@@ -307,12 +333,12 @@
       find('#night-group').textContent = data.name;
       find('#night-tip').textContent = data.tip;
       find('.night-footnote', guide).textContent = cooking
-        ? '这里可试配菜单。进游戏按 2 选巴蜀夜市，再在备菜页选好三道菜。'
-        : '实机录自游戏内的图鉴练习场。按 2 进入巴蜀夜市，点「夜市图鉴」即可练习 45 秒，按 Esc 返回。';
+        ? '这里可试配菜单。回到游戏，在美食地图按 3 选成都，再到备菜页选好三道菜。'
+        : '实机录自游戏内的图鉴练习场。进入巴蜀夜市的备菜页，点「夜市图鉴」可练习 45 秒，按 Esc 返回。';
       renderOptions();
     }
     if (page === 'frog') {
-      find('.night-footnote', guide).textContent = '想练金脸连招？按 2 进入巴蜀夜市，在「夜市图鉴」点蛙三爷。让他吃完三样食材，第 29 秒后等他变脸。';
+      find('.night-footnote', guide).textContent = '想练金脸连招？在美食地图按 3 选成都，在「夜市图鉴」点蛙三爷。让他吃完三样食材，第 29 秒后等他变脸。';
     }
     const index = itemKey ? data.items.findIndex((item) => item.key === itemKey) : -1;
     showItem(index >= 0 ? index : selected[page], false);
@@ -320,6 +346,7 @@
   function followLink() {
     const [key, item] = location.hash.slice('#bashu-'.length).split('/');
     if (!location.hash.startsWith('#bashu-') || !Object.hasOwn(pages, key)) return;
+    guide.open = true;
     showPage(key, item);
     // 带具体招式的地址没有同名 HTML 锚点。
     if (item) guide.scrollIntoView({block: 'start', behavior: 'instant'});
@@ -351,6 +378,7 @@
   document.addEventListener('visibilitychange', pauseOffscreen);
   const modals = new MutationObserver(pauseOffscreen);
   all('dialog').forEach((dialog) => modals.observe(dialog, {attributes: true, attributeFilter: ['open']}));
+  guide.addEventListener('toggle', () => { if (!guide.open) viewer.pause(); });
   const visible = new IntersectionObserver((entries) => {
     // 快速选招时，上一帧的离屏通知可能在播放器已滚回视野之后才到。
     if (entries[entries.length - 1].isIntersecting || document.fullscreenElement) return;

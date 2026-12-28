@@ -1,6 +1,6 @@
 'use strict';
 
-const mediaUrl = (path) => path + '?v=1223r1';
+const mediaUrl = (path) => path + '?v=1228city2';
 const find = (selector, parent = document) => parent.querySelector(selector);
 const all = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,12 +73,14 @@ function notify(text) {
 }
 // Reuse the same player and the visitor's sound preference throughout the guide.
 function updateMusicTrack() {
-  const night = links[currentSection]?.hash === '#bashu';
+  const active = links[currentSection]?.hash;
+  const city = active === '#cities' ? find('#cities').dataset.city : '';
+  const night = active === '#bashu-guide' || city === 'bashu';
   const boss = night && find('.night-desk').dataset.page === 'frog';
-  const src = night ? (boss ? 'assets/bashu/changing-faces.m4a' : 'assets/bashu/street.m4a') : 'assets/wok-hop.m4a';
+  const src = night ? (boss ? 'assets/bashu/changing-faces.m4a' : 'assets/bashu/street.m4a') : city === 'tea' ? 'assets/tea.m4a' : 'assets/wok-hop.m4a';
   if (music.getAttribute('src') === src) return;
   music.src = src;
-  const name = night ? (boss ? '《变脸登场》' : '《开市锣》') : '游戏音乐';
+  const name = night ? (boss ? '《变脸登场》' : '《开市锣》') : city === 'tea' ? '广府茶楼音乐' : '游戏音乐';
   music.dataset.title = name;
   setMusic(document.body.classList.contains('sound-on'));
 }
@@ -99,55 +101,93 @@ function setMusic(enabled) {
 }
 audioButton.addEventListener('click', () => setMusic(!document.body.classList.contains('sound-on')));
 
+const route = find('#cities');
+const stops = all('.route-signs a', route);
+function selectCity(hash) {
+  if (hash === '#preview') hash = '#bashu';
+  if (!stops.some((link) => link.hash === hash)) return;
+  route.dataset.city = hash.slice(1);
+  stops.forEach((link) => {
+    const selected = link.hash === hash;
+    if (selected) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+    document.getElementById(link.getAttribute('aria-controls')).hidden = !selected;
+  });
+  updateMusicTrack();
+}
+function revealTarget(hash) {
+  selectCity(hash);
+  let book;
+  if (hash.startsWith('#bashu-')) book = find('#bashu-guide');
+  if (hash === '#boss' || hash === '#glutton') book = find('.boss-book');
+  if (hash === '#effects') book = find('#effects');
+  if (book) book.open = true;
+}
+// Expand before the browser resolves a fragment, including a second click on the same destination.
+all('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+  revealTarget(link.hash);
+}));
+window.addEventListener('hashchange', () => {
+  revealTarget(location.hash);
+  if (location.hash === '#glutton') find('#glutton').scrollIntoView();
+});
+all('details').forEach((book) => book.addEventListener('toggle', updateNav));
+revealTarget(location.hash);
 updateNav();
 
 const nightMovies = {
-  bashu: ['第二关 · 巴蜀夜市', '从选关备菜到烧着的牛油，躲过麻辣重拳和爆炒十八刀，再看蛙三爷的金脸连招和引舌撞锣。', 'highlights'],
-  prep: ['选关与备菜', '按 2 进巴蜀夜市。选好厨师，再从六道菜里带三道。两个街区分别记住你的菜单。', 'prep'],
-  battle: ['夜市开锅', '八级夜市实战演示。用高压爆炸锅炸开缺口，别让油路堵住退路。', 'battle'],
-  draft: ['升级三选一', '点选升级卡，确认后继续战斗。按 C 可以看当前卡牌和累计加成。', 'draft'],
+  bashu: ['第三关 · 成都巴蜀夜市', '朝天椒点着牛油，麻婆豆腐挥起重拳。等蛙三爷伸出长舌，站到铜锣前，最后一刻再闪开！', 'highlights'],
+  gold: ['蛙三爷 · 金脸连招', '嫩豆腐让他学会喷射，牛油用来铺路，朝天椒负责点火。想少躲一招，就先打掉他正要吞的那只怪。', 'gold'],
 };
 const movies = {
   ...nightMovies,
-  complete: ['四大厨大成集锦 · 44 秒', '翘胡大叔四厨具齐发，骑手换上跑车和坦克，肥橘猫召集猫群，包子脸引爆整盒暗黑料理。成型配装与怪群按演示布置。'],
+  journey: ['三城开锅 · 30 秒实机', '杭州借吐司做早餐，广州引醒狮撞柱，成都和蛙三爷抢豆腐。取自开发版实机和练习场，配装与怪群按演示布置。'],
+  nose: ['采青吐福 · 往前一步试试', '前半段闪开两口，后半段躲过落脚，趁醒狮王咀嚼时贴近金鼻尖。两口都能打断，还有三秒空当可以反击。每场只能成功一次。'],
+  tea: ['第二关 · 广州广府茶楼', '凤爪把肠粉抖成一把扇，趁预警还没变红，踩进碎片的金圈就能打断合招。醒狮王撞柱会眩晕，咀嚼时的金鼻尖每场只能碰一次。'],
+  press: ['吐司夹菜 · 杭州汉堡街', '带上滑蛋三明治的菜谱，引生菜和鸡蛋进黄油印。餐盒记得留个空位，别把自己夹进去！'],
+  complete: ['四大厨大成集锦 · 44 秒', '翘胡大叔四厨具齐发，骑手轮流开赤焰超跑和小坦克，肥橘猫召集猫群，包子脸引爆整盒暗黑料理。成型配装与怪群按演示布置。'],
   rivals: ['宿敌追击 · 滚蛋追到了夜市', '汉堡街被滚蛋击杀，下一局它在巴蜀夜市偷袭。正式战斗满 60 秒才会出现粉色预警圈，片中略去等待时间。'],
-  bowl: ['霸王大公鸡 · 蛋壳反击', '闪开铁山靠，站进金圈，让后仰三分投进它自己的蛋壳。破绽持续 2.2 秒，趁机反打！'],
-  restaurant: ['开锅后厨 · 收摊后的生意', '用积分觉醒招牌菜、选道具卡、学厨艺。营业款用来升级备菜台和装扮摊位。两关共用 22 枚徽章。'],
   spit: [
     '暴食黑粉小鸡 · 吐怪炮慢放',
     '盯住地上的红圈。小鸡蓄力时会预判你的走位，怪一飞出来，落点就锁定了。在备菜时按 F2，可以练习拆招。',
-  ],
-  frenzy: [
-    '四大厨轮番清场 · 大成集锦',
-    '四大厨轮番清场，蛙三爷变脸。上一局被滚蛋击杀，下一局在夜市找它报仇！实机分段剪辑，使用成型配装和为演示布置的怪群。',
   ],
   uncle: [
     '暴走翘胡大叔 · 旋风刀卷进火海',
     '贪吃连环锅把食材聚到一起，双刃旋风刀横切过去。再踩着风火滑轮鞋，一头扎进下一群怪。',
   ],
   rider: [
-    '疯狂外卖小哥 · 跑车与坦克',
-    '先看跑车掉头，风刃和尾焰扫过追兵。再换重装路线，开着外卖小坦克从正面冲进去！',
+    '疯狂外卖小哥 · 赤焰超跑与小坦克',
+    '赤焰超跑掉头一喷，风刃扫过追兵。再换重装路线，开着外卖小坦克从正面冲进去！',
   ],
-  cat: ['暴躁肥橘猫 · 猫王重砸', '罐头一落地，猫王一屁股砸进怪堆。换条进化路线，整支猫大军一起扑上去！'],
+  cat: ['暴躁肥橘猫 · 猫王重砸', '松开空格，猫王就往怪物最密集的地方重砸。换条进化路线，整支猫大军一起扑上去！'],
   dark: [
     '魔性包子脸 · 整盒齐爆',
     '太阳蛋接连炸开，培根堡把追兵吸进黑洞。拿到「满盒暗黑齐爆」，装满餐盒就能一次扔出所有料理！',
   ],
-  gameplay: ['骑手迎战霸王大公鸡', '外卖小哥开跑车穿过篮球雨，避开旋转暴扣，再把后仰三分引进蛋壳。'],
+  gameplay: ['骑手迎战霸王大公鸡', '外卖小哥开着赤焰超跑穿过篮球雨，避开旋转暴扣，再把后仰三分引进蛋壳。'],
   cats: [
     '猫王重砸与猫群冲锋',
     '看小猫合体，再看两条进化路线。巨无霸猫王跃起重砸，流浪猫大军列队冲锋。',
   ],
   sandwich: ['借怪做菜', '先引吐司夹出滑蛋三明治，再用爆浆番茄和汉堡塔反拍做出豪华培根堡。菜谱要带对，餐盒里也得留一格。'],
+  relay: ['滚蛋接抛 · 汉堡街实机', '留意那颗冲过去的鸡蛋。生菜接住它，地上的直线预警就变成了脚下的红圈。片段录自练习场。'],
   combos: ['培根横扫与食材组合技', '先看培根的横扫，再看它遇上搭档会出什么招。取自练习场，部分动作慢放。'],
 };
 const picker = find('.reel-picker');
 const chapters = all('button', picker);
 const clipSteps = find('.clip-steps');
 function openFilm(title, description, path, cover, chapter = '') {
-  picker.hidden = !chapter || !chapters.some((item) => item.dataset.movie === chapter);
-  chapters.forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.movie === chapter)));
+  const active = chapters.find((item) => item.dataset.movie === chapter);
+  picker.hidden = !active;
+  if (active) {
+    const tour = active.hasAttribute('data-tour');
+    picker.setAttribute('aria-label', tour ? '切换三城实机' : '切换大厨实机');
+    chapters.forEach((item) => {
+      item.hidden = item.hasAttribute('data-tour') !== tour;
+      item.setAttribute('aria-pressed', String(item === active));
+    });
+  }
   clipSteps.hidden = !!chapter;
   find('#movie-title').textContent = title;
   find('#movie-desc').textContent = description;
@@ -162,6 +202,10 @@ all('[data-movie]').forEach((button) =>
   button.addEventListener('click', () => {
     const key = button.dataset.movie;
     const [title, description, nightClip] = movies[key];
+    if (key === 'journey') {
+      openFilm(title, description, 'compare/gameplay', 'assets/video/journey.jpg', key);
+      return;
+    }
     const path = nightClip ? 'assets/bashu/clips/' + nightClip : 'assets/video/' + key;
     openFilm(title, description, path, nightClip ? 'assets/bashu/covers/' + nightClip + '.webp' : path + '.jpg', key);
   }),
@@ -196,31 +240,31 @@ const builds = [
   [
     ['从滑板车起步', '骑手不带厨具。按空格或 Shift 开氮气，冲刺时撞怪不扣血和盾。10 级起满足条件可抽进化金卡，一局只能进化一次。'],
     [
-      '极速路线 · 烈焰外卖兰博基尼',
-      '靠速度车、尾翼和涡轮把永久移速提到 15 米/秒。临时加速不算。进化后开氮气，甩出追踪风刃，沿路铺火。',
+      '极速路线 · 赤焰超跑',
+      '靠速度车、尾翼和涡轮把永久移速提到 15 米/秒。临时加速不算。进化后三连喷，进入 2 秒超音速。集齐点火线圈和增压油泵，喷气时还能留下火圈。',
     ],
     [
       '重装路线 · 暴走外卖小坦克',
-      '选防御车和保险杠，把吨位堆到 1.45。进化后边开边轰，车头碾开怪群，按空格冲撞齐射。',
+      '选防御车和保险杠，把吨位堆到 1.45。喷气时撞开前排小怪，喷气结束后震地、三炮齐射。装备「越撞越硬」，直接撞死小怪或精英还能回盾。',
     ],
   ],
   [
     ['吃怪长大，饿了回家', '小猫自动加入，攻击消耗饱腹，饿了就回来吃粮。吃怪攒成长，生菜卷还能让全帮成长加 1、饱腹回满。'],
     [
-      '按住召回，松手投罐',
-      '按住空格召回猫群。成长已满、品种和体型相同的猫凑齐就能合体，全帮狂暴 4 秒。松手扔罐，集火落点附近的敌人。',
+      '按住召回，松手扑击',
+      '按住空格喂饱猫群，松手后自动扑向怪物最密集的地方。轻点一下也行，召回 0.65 秒后自动出击。爪印或王冠会标出落点。',
     ],
-    ['专养两种，还是多多益善？', '只解锁并上阵两种猫，合体猫伤害提高 80%。解锁至少三种并拿到「百猫齐鸣」，每个品种都给全帮增伤 30%。'],
+    ['养一只猫王，还是一支大军？', '走猫王路线，让同种、同体型的猫长大合体，重砸后还能追加余震。选流浪猫大军就保留每一只，拿到分队口哨，兵分两路扑向两拨怪。'],
   ],
   [
     ['肉丸路线 · 吸怪下锅', '泼汤拖慢追兵，靠近残血小怪把它们吸进锅。攒满滚出大肉丸，汤勺进化后，大肉丸炸开还会分出两颗小丸。'],
-    ['爆破路线 · 拿菜当炸弹', '把追兵引到首领身边，扔黑洞培根堡聚怪，再接一颗连爆三次的太阳蛋。拿到小苏打或毒汤后，每次用菜都能强化泼汤 6 秒。'],
+    ['每座城都有一道拿手菜', '在杭州扔飞旋培根卷，去回各切一遍。到了广州，夺命烧卖笼会放出追敌的烧卖仔。在成都，连坐串串香能把小怪挨的伤害传给首领。每城五选三，带上特色菜，才有机会抽到它的专属紫卡。'],
     ['留一整盒给首领', '拿到金卡「满盒暗黑齐爆」，装满餐盒再按 F 或右键，所有料理一起扔出，威力提高 35%。点餐盒里的单格只扔那一道。'],
   ],
 ];
 const buildDialog = find('#build-dialog');
 const cards = all('.build');
-const soloButtons = chapters.slice(1);
+const soloButtons = ['uncle', 'rider', 'cat', 'dark'].map((id) => find('[data-movie="' + id + '"]', picker));
 let chosenBuild = 0;
 function selectBuild(index) {
   chosenBuild = (index + builds.length) % builds.length;
@@ -275,7 +319,7 @@ const recipes = [
   [
     '豪华培根堡',
     ['lettuce', 'egg', 'bacon'],
-    '回复 40 点体力，8 秒内减伤 40%。',
+    '回复 26 点体力，8 秒内减伤 40%。',
     '减伤期间，猫群攻击不消耗饱腹。',
     '做成暗黑黑洞培根堡，把怪吸过来再炸开。',
   ],
@@ -289,7 +333,7 @@ const recipes = [
   [
     '脆爽生菜卷',
     ['lettuce', 'lettuce'],
-    '吃一卷，回复 25 点体力。',
+    '吃一卷，回复 20 点体力。',
     '自己回血，全帮补满饱腹，成长加 1。',
     '做成生化臭菜卷，放出一团持续伤怪的毒雾。',
   ],
@@ -670,11 +714,11 @@ const lan = /^(?:localhost$|127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.
 function shareUrl() {
   const url = new URL(location.href);
   url.search = '';
-  if (find('nav a[aria-current]')?.hash === '#rivals') {
-    url.hash = '#rivals';
-  } else if (find('nav a[aria-current]')?.hash === '#bashu') {
-    url.hash = url.hash.startsWith('#bashu') ? url.hash : '#bashu';
-  } else url.hash = '';
+  const active = find('nav a[aria-current]')?.hash;
+  const keepDetail = (active === '#bashu-guide' && url.hash.startsWith('#bashu-')) ||
+    (active === '#footage' && ['#rivals', '#restaurant'].includes(url.hash));
+  if (active === '#cities') url.hash = route.dataset.city;
+  else if (!keepDetail) url.hash = active === '#home' ? '' : active;
   return url.href;
 }
 if (localFile) {
@@ -685,6 +729,7 @@ if (localFile) {
   posterLink.innerHTML = '<svg class="icon"><use href="#i-arrow"/></svg>打开海报';
 }
 find('.share').addEventListener('click', () => {
+  share.dataset.url = shareUrl();
   find('span', copy).textContent = localFile ? '复制介绍' : '复制链接';
   find('.share-hint').textContent = localFile
     ? '打开海报后，可长按或右键保存原图。'
@@ -694,7 +739,7 @@ find('.share').addEventListener('click', () => {
   share.showModal();
 });
 copy.addEventListener('click', async () => {
-  const text = localFile ? '《开锅！食材大暴走》\n' + find('meta[name=description]').content : shareUrl();
+  const text = localFile ? '《开锅！食材大暴走》\n' + find('meta[name=description]').content : share.dataset.url;
   let success = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -722,4 +767,5 @@ copy.addEventListener('click', async () => {
 });
 
 // Direct links let a presenter start the selected reel in one tap.
-if (location.hash === '#complete') find('.hero-actions [data-movie="complete"]').click();
+if (location.hash === '#complete') find('.reel-play').click();
+if (location.hash === '#journey') find('.hero-actions [data-movie="journey"]').click();
